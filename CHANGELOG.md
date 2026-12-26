@@ -3,11 +3,11 @@
 The format follows [Keep a Changelog](https://keepachangelog.com/); the
 project adheres to [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [1.9.0] — 2026-12-26
 
 ### Added
-- **Private chats:** join or decline invitations at the top of the Chat tab, start a chat from the user list, invite more people, and set a topic (heidrun-protocol 1.4.0).
-- **Block people:** right-click someone in the user list to drop their private messages and chat invitations. Remembered by nickname, per server.
+- **Private chats:** join or decline invitations at the top of the Chat tab, start a chat from the user list, invite more people, and set a topic (heidrun-protocol 1.4.0). On Heidrun servers this needs heidrun-server 1.5.3; older ones show private lines in public chat.
+- **Block people:** right-click someone in the user list or in Messages to drop their private messages and chat invitations. Remembered by nickname, per server.
 - **Refuse private messages or chat invitations** from everyone, with an optional auto-reply (Settings → Privacy, off by default).
 - **Retry failed downloads** (Settings → General, off by default): resumes a dropped file up to three times.
 - **Keep-alive pings** can be turned off (Settings → Connection; heidrun-protocol 1.2.0).
