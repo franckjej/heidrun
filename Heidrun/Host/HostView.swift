@@ -131,7 +131,7 @@ struct HostView: View {
                             userInfo: [NSLocalizedDescriptionKey: "Disconnected"]
                         )
                     }
-                    try await handle.messageFilter.send(body, to: user.socket)
+                    try await handle.messagesVM.send(body, to: user.socket)
                 },
                 onDismiss: { imRecipient = nil }
             )

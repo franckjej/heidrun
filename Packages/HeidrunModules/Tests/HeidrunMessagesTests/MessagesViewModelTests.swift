@@ -27,6 +27,31 @@ struct MessagesViewModelTests {
         #expect(sevenThread.hasUnread)
     }
 
+    @Test("a message sent from elsewhere starts a conversation and leaves the draft alone")
+    @MainActor
+    func sendStartsConversation() async throws {
+        let (events, _) = AsyncStream<HotlineEvent>.makeStream()
+        let viewModel = MessagesViewModel(events: events, sendMessage: { _, _ in })
+        viewModel.draft = "unfinished"
+
+        try await viewModel.send("hello", to: 7)
+
+        #expect(viewModel.threads.map(\.id) == [7])
+        #expect(viewModel.threads.first?.messages.map(\.text) == ["hello"])
+        #expect(viewModel.threads.first?.messages.first?.direction == .outgoing)
+        #expect(viewModel.unreadMessageCount == 0)
+        #expect(viewModel.draft == "unfinished")
+    }
+
+    @Test("a message that couldn't be sent isn't shown as sent")
+    @MainActor
+    func failedSendAddsNothing() async {
+        let (events, _) = AsyncStream<HotlineEvent>.makeStream()
+        let viewModel = MessagesViewModel(events: events, sendMessage: { _, _ in throw CancellationError() })
+        await #expect(throws: CancellationError.self) { try await viewModel.send("hello", to: 7) }
+        #expect(viewModel.threads.isEmpty)
+    }
+
     @Test("active thread does not get marked unread when its messages arrive")
     @MainActor
     func activeThreadStaysRead() async {

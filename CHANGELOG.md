@@ -18,6 +18,9 @@ project adheres to [Semantic Versioning](https://semver.org/).
 - **Help → Settings** describes the settings that exist.
 - **Resuming a download past 4 GiB** continues at the right byte; before, the finished file was corrupt (heidrun-protocol 1.3.0).
 - **Resume without a partial file** downloads the file afresh; before, it could end up corrupt.
+- **Send Message** shows its text field again (broken since 1.6.4).
+- **Messages sent from the user list** appear in Messages.
+- **Account editor:** click anywhere on a section's header to open it, not just the arrow.
 
 ## [1.8.1] — 2026-11-12
 

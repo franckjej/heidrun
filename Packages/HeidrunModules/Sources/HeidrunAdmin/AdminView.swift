@@ -232,7 +232,14 @@ public struct AdminView: View {
                 ))
             }
         } label: {
-            Text(title).font(.headline)
+            // By default only the small arrow reacts to clicks.
+            Text(title)
+                .font(.headline)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .contentShape(Rectangle())
+                .onTapGesture {
+                    withAnimation { isExpanded.wrappedValue.toggle() }
+                }
         }
     }
 

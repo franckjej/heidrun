@@ -217,12 +217,18 @@ public final class MessagesViewModel {
     public func sendDraft() async throws {
         let text = draft.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !text.isEmpty, let socket = activeThreadID else { return }
+        try await send(text, to: socket)
+        draft = ""
+    }
+
+    /// Send a message and add it to the conversation with that user,
+    /// starting one if needed.
+    public func send(_ text: String, to socket: UInt16) async throws {
         // Sending re-pins this thread to the bottom even if you'd scrolled
         // up reading history; the local echo below then scrolls into view.
         transcriptScroll(for: socket).followsBottom = true
         try await sendMessage(text, socket)
         appendOutgoing(message: text, to: socket)
-        draft = ""
     }
 
     /// Open or focus a thread with the given user.
