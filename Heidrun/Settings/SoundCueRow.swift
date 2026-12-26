@@ -1,7 +1,8 @@
-import SwiftUI
+import CommonTools
 import HeidrunUI
+import SwiftUI
 
-/// One cue in the Sounds tab: enable switch plus a preview button.
+/// One cue in the Sounds pane: preview button plus enable switch.
 struct SoundCueRow: View {
     let cue: SoundCue
     @AppStorage private var isEnabled: Bool
@@ -12,10 +13,34 @@ struct SoundCueRow: View {
     }
 
     var body: some View {
-        HStack {
-            Toggle(title, isOn: $isEnabled)
-            Spacer()
-            Button("Play") { SoundPlayer.shared.preview(cue) }
+        LabeledContent {
+            HStack(spacing: Spacing.xsmall.rawValue) {
+                Button("Play") { SoundPlayer.shared.preview(cue) }
+                    .controlSize(.small)
+                Toggle(title, isOn: $isEnabled)
+                    .labelsHidden()
+            }
+        } label: {
+            SettingsRowLabel(title, symbol: symbol)
+        }
+    }
+
+    private var symbol: String {
+        switch cue {
+        case .login:
+            "bolt"
+        case .logout:
+            "bolt.slash"
+        case .chatPost:
+            "bubble.left"
+        case .doorbell:
+            "bubble.left.and.bubble.right"
+        case .news:
+            "newspaper"
+        case .serverMessage:
+            "envelope"
+        case .fileDone:
+            "arrow.up.arrow.down"
         }
     }
 
