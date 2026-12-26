@@ -8,7 +8,11 @@ struct PrivacySettingsPane: View {
     @AppStorage(AppStorageKeys.autoReplyText) private var autoReplyText: String = ""
     @AppStorage(AppStorageKeys.refuseChatInvitations) private var refuseChatInvitations: Bool = false
 
-    private let blockList = BlockList.shared
+    private let blockList: BlockList
+
+    init(blockList: BlockList = .shared) {
+        self.blockList = blockList
+    }
 
     var body: some View {
         Form {
@@ -55,19 +59,20 @@ struct PrivacySettingsPane: View {
     private var blockedSection: some View {
         Section("Blocked people") {
             if blockList.entries.isEmpty {
-                Text("Nobody is blocked. To block someone, right-click them in a server's user list.")
+                Text("Nobody is blocked. To block someone, right-click them in the user list or in Messages.")
                     .foregroundStyle(.secondary)
             }
             ForEach(blockList.entries) { entry in
-                LabeledContent {
-                    Button("Remove") { blockList.remove(entry.nickname, on: entry.serverKey) }
-                } label: {
+                // Not `LabeledContent`: it aligns the button with the first line.
+                HStack {
                     VStack(alignment: .leading, spacing: Spacing.tiny.rawValue) {
                         Text(verbatim: entry.nickname)
                         Text(verbatim: entry.serverKey)
                             .font(.caption)
                             .foregroundStyle(.secondary)
                     }
+                    Spacer()
+                    Button("Remove") { blockList.remove(entry.nickname, on: entry.serverKey) }
                 }
             }
         }

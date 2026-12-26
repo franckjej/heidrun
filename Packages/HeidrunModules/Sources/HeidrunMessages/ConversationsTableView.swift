@@ -14,6 +14,8 @@ struct ConversationDisplay: Identifiable, Equatable {
     let emoji: String?
     let isOnline: Bool
     let hasUnread: Bool
+    /// `nil` when this person can't be blocked.
+    var isBlocked: Bool?
     let lastMessagePreview: String?
 }
 
@@ -33,6 +35,7 @@ struct ConversationsTableView: NSViewRepresentable {
     let selectedID: UInt16?
     let onSelect: (UInt16) -> Void
     let onDelete: (UInt16) -> Void
+    let onSetBlocked: (Bool, UInt16) -> Void
     /// Plain-text payload for the drag-out (`.txt` file + clipboard
     /// text). `nil` makes the row not draggable.
     let transcriptText: (UInt16) -> String?
@@ -67,6 +70,10 @@ struct ConversationsTableView: NSViewRepresentable {
         tableView.columnAutoresizingStyle = .uniformColumnAutoresizingStyle
 
         context.coordinator.tableView = tableView
+        let menu = NSMenu()
+        menu.autoenablesItems = false
+        menu.delegate = context.coordinator
+        tableView.menu = menu
 
         let scrollView = NSScrollView()
         scrollView.documentView = tableView
@@ -101,7 +108,7 @@ struct ConversationsTableView: NSViewRepresentable {
     }
 
     @MainActor
-    final class Coordinator: NSObject, NSTableViewDataSource, NSTableViewDelegate {
+    final class Coordinator: NSObject, NSTableViewDataSource, NSTableViewDelegate, NSMenuDelegate {
         var parent: ConversationsTableView
         weak var tableView: NSTableView?
         var lastContentSize: ContentSize?
@@ -155,6 +162,40 @@ struct ConversationsTableView: NSViewRepresentable {
             let row = tableView.selectedRow
             guard row >= 0, row < conversations.count else { return }
             parent.onSelect(conversations[row].id)
+        }
+
+        // MARK: Context menu
+
+        func menuNeedsUpdate(_ menu: NSMenu) {
+            menu.removeAllItems()
+            guard let row = tableView?.clickedRow, conversations.indices.contains(row) else { return }
+            fill(menu, for: conversations[row])
+        }
+
+        func fill(_ menu: NSMenu, for conversation: ConversationDisplay) {
+            if let isBlocked = conversation.isBlocked {
+                addItem(
+                    to: menu,
+                    title: isBlocked
+                        ? String(localized: "Unblock", bundle: .module)
+                        : String(localized: "Block", bundle: .module)
+                ) { [parent] in parent.onSetBlocked(!isBlocked, conversation.id) }
+                menu.addItem(.separator())
+            }
+            addItem(to: menu, title: String(localized: "Delete Conversation", bundle: .module)) { [parent] in
+                parent.onDelete(conversation.id)
+            }
+        }
+
+        private func addItem(to menu: NSMenu, title: String, _ handler: @escaping () -> Void) {
+            let item = NSMenuItem(title: title, action: #selector(runMenuItem(_:)), keyEquivalent: "")
+            item.target = self
+            item.representedObject = handler
+            menu.addItem(item)
+        }
+
+        @objc private func runMenuItem(_ sender: NSMenuItem) {
+            (sender.representedObject as? () -> Void)?()
         }
 
         // MARK: Swipe to delete
@@ -304,6 +345,11 @@ struct ConversationRow: View {
 
             Spacer(minLength: Spacing.xxsmall.rawValue)
 
+            if conversation?.isBlocked == true {
+                Image(systemName: "hand.raised")
+                    .foregroundStyle(isSelected ? Color.white : .secondary)
+                    .accessibilityLabel(Text("Blocked", bundle: .module))
+            }
             if conversation?.hasUnread == true {
                 Circle()
                     .fill(isSelected ? Color.white : Color.accentColor)

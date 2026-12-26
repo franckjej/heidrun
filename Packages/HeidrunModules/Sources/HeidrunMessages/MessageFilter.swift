@@ -91,8 +91,24 @@ public final class MessageFilter {
         return knownNames(of: socket).contains { blockList.contains($0, on: serverKey) }
     }
 
+    /// Someone who has left is judged by nickname alone: their socket
+    /// number may go to the next person.
+    public func isBlocked(_ user: User) -> Bool {
+        isPresent(user) ? isBlocked(socket: user.socket) : blockList.contains(user.nickname, on: serverKey)
+    }
+
+    /// Not the server, ourselves, or someone gone whose nickname is too
+    /// common to remember.
+    public func canBlock(_ user: User) -> Bool {
+        !isServerOrSelf(user.socket) && (isPresent(user) || BlockList.remembers(user.nickname))
+    }
+
     public func block(_ user: User) {
-        guard user.socket != ownSocket else { return }
+        guard canBlock(user) else { return }
+        guard isPresent(user) else {
+            _ = blockList.add(user.nickname, on: serverKey)
+            return
+        }
         if blockList.add(user.nickname, on: serverKey) {
             linkedNames[user.socket, default: []].insert(BlockList.normalized(user.nickname))
         } else {
@@ -101,6 +117,10 @@ public final class MessageFilter {
     }
 
     public func unblock(_ user: User) {
+        guard isPresent(user) else {
+            blockList.remove(user.nickname, on: serverKey)
+            return
+        }
         for nickname in knownNames(of: user.socket) {
             blockList.remove(nickname, on: serverKey)
         }
@@ -149,6 +169,10 @@ public final class MessageFilter {
     private func allowsInvitation(from socket: UInt16) -> Bool {
         if isServerOrSelf(socket) { return true }
         return !isBlocked(socket: socket) && !switches().refusesInvitations
+    }
+
+    private func isPresent(_ user: User) -> Bool {
+        nicknames[user.socket] != nil
     }
 
     private func isServerOrSelf(_ socket: UInt16) -> Bool {

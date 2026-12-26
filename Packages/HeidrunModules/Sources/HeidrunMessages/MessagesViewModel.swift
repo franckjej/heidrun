@@ -114,6 +114,25 @@ public final class MessagesViewModel {
     /// host mirrors it into the connection's `AttentionState`.
     public var onUnreadChanged: (@MainActor (Int) -> Void)?
 
+    /// Blocking, provided by the host. `nil` hides it.
+    public struct Blocking {
+        var isBlocked: @MainActor (User) -> Bool
+        var canBlock: @MainActor (User) -> Bool
+        var setBlocked: @MainActor (Bool, User) -> Void
+
+        public init(
+            isBlocked: @escaping @MainActor (User) -> Bool,
+            canBlock: @escaping @MainActor (User) -> Bool,
+            setBlocked: @escaping @MainActor (Bool, User) -> Void
+        ) {
+            self.isBlocked = isBlocked
+            self.canBlock = canBlock
+            self.setBlocked = setBlocked
+        }
+    }
+
+    public var blocking: Blocking?
+
     /// Total unread messages across threads — what the badges show.
     public var unreadMessageCount: Int {
         threads.reduce(0) { $0 + $1.unreadCount }
@@ -199,6 +218,21 @@ public final class MessagesViewModel {
     /// True when the remote user is still in the live roster.
     public func isOnline(socket: UInt16) -> Bool {
         userList?.users.contains { $0.socket == socket } ?? false
+    }
+
+    /// `nil` when the correspondent can't be blocked.
+    public func isBlocked(socket: UInt16) -> Bool? {
+        guard let blocking else { return nil }
+        let user = correspondent(for: socket)
+        return blocking.canBlock(user) ? blocking.isBlocked(user) : nil
+    }
+
+    public func setBlocked(_ isBlocked: Bool, socket: UInt16) {
+        blocking?.setBlocked(isBlocked, correspondent(for: socket))
+    }
+
+    private func correspondent(for socket: UInt16) -> User {
+        User(socket: socket, nickname: nickname(for: socket) ?? "")
     }
 
     /// Mark the active thread as read.

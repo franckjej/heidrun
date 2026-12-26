@@ -224,6 +224,11 @@ final class ConnectionHandle: Identifiable {
             present: { [presenter] error in presenter.present(error) }
         )
         wireAttention()
+        messagesVM.blocking = MessagesViewModel.Blocking(
+            isBlocked: { [messageFilter] in messageFilter.isBlocked($0) },
+            canBlock: { [messageFilter] in messageFilter.canBlock($0) },
+            setBlocked: { [weak self] isBlocked, user in self?.setBlocked(isBlocked, user: user) }
+        )
     }
 
     /// Block or unblock a user. Their conversation stays.

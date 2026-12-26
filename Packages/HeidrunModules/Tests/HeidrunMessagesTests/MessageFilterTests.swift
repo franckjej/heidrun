@@ -303,4 +303,41 @@ struct MessageFilterTests {
         harness.emit(.messageReceived(from: 7, message: "two"))
         #expect(await harness.finish().isEmpty)
     }
+
+    @Test("someone who left can be blocked by nickname, without touching who gets their socket next")
+    func blockAfterLeaving() async throws {
+        let harness = try Harness()
+        harness.start()
+        harness.emit(.userLeft(socket: 7))
+        await harness.settle()
+        #expect(!harness.filter.isBlocked(Self.pest))
+        harness.filter.block(Self.pest)
+        #expect(harness.filter.isBlocked(Self.pest))
+
+        harness.emit(.userChanged(user: User(socket: 7, nickname: "Newcomer")), .messageReceived(from: 7, message: "hi"))
+        await harness.settle()
+        #expect(harness.filter.blockedSockets.isEmpty)
+
+        harness.emit(.userChanged(user: User(socket: 9, nickname: "Pest")), .messageReceived(from: 9, message: "spam"))
+        await harness.settle()
+        #expect(harness.filter.blockedSockets == [9])
+
+        harness.emit(.userLeft(socket: 9))
+        await harness.settle()
+        harness.filter.unblock(User(socket: 9, nickname: "Pest"))
+        #expect(harness.blockList.entries.isEmpty)
+        #expect(await harness.finish() == ["hi"])
+    }
+
+    @Test("the server, ourselves and departed guests can't be blocked")
+    func whoCanBeBlocked() throws {
+        let harness = try Harness()
+        harness.start([Self.pest, User(socket: 9, nickname: "guest")])
+        #expect(harness.filter.canBlock(Self.pest))
+        #expect(harness.filter.canBlock(User(socket: 9, nickname: "guest")))
+        #expect(harness.filter.canBlock(User(socket: 20, nickname: "Gone")))
+        #expect(!harness.filter.canBlock(User(socket: 20, nickname: "guest")))
+        #expect(!harness.filter.canBlock(User(socket: 0)))
+        #expect(!harness.filter.canBlock(User(socket: 1, nickname: "Me")))
+    }
 }

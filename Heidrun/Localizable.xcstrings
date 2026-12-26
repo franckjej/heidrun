@@ -2948,18 +2948,18 @@
         }
       }
     },
-    "Nobody is blocked. To block someone, right-click them in a server's user list." : {
+    "Nobody is blocked. To block someone, right-click them in the user list or in Messages." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Niemand ist blockiert. Um jemanden zu blockieren, klicken Sie in der Benutzerliste eines Servers mit der rechten Maustaste auf die Person."
+            "value" : "Niemand ist blockiert. Um jemanden zu blockieren, klicken Sie in der Benutzerliste oder unter „Nachrichten“ mit der rechten Maustaste auf die Person."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ブロックしているユーザはいません。ブロックするには、サーバのユーザリストで相手を右クリックします。"
+            "value" : "ブロックしているユーザはいません。ブロックするには、ユーザリストまたは「メッセージ」で相手を右クリックします。"
           }
         }
       }
