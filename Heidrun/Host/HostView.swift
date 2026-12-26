@@ -403,6 +403,9 @@ struct HostView: View {
                     }
                 },
                 onDisconnect: { disconnectCandidate = $0 },
+                onSetBlocked: { isBlocked, user in handle?.setBlocked(isBlocked, user: user) },
+                blockedSockets: handle?.messageFilter.blockedSockets ?? [],
+                ownSocket: handle?.messageFilter.ownSocket,
                 canDisconnect: handle?.permits(.disconnectUsers) ?? true,
                 canEditAccounts: handle?.permits(.modifyUser) ?? true,
                 fetchUserInfo: { user in try await vm.requestInfo(for: user.socket) }
