@@ -14,6 +14,10 @@ struct UserRowActions {
     var editAccount: (User) -> Void
     var disconnect: (User) -> Void
     var setBlocked: (Bool, User) -> Void
+    /// Private rooms the user can be invited to.
+    var roomsToInvite: (User) -> [PrivateChatRooms.Room] = { _ in [] }
+    var invite: (User, ChatID) -> Void = { _, _ in }
+    var canStartChat: Bool = true
     /// Privilege gates (UI hint; the server still enforces). Default `true`
     /// so callers that don't gate behave as before.
     var canEditAccounts: Bool = true
@@ -239,19 +243,42 @@ struct UserTableView: NSViewRepresentable {
             guard row >= 0, row < users.count else { return }
             let user = users[row]
 
-            func add(_ title: String, isEnabled: Bool = true, _ handler: @escaping () -> Void) {
+            func add(
+                _ title: String,
+                isEnabled: Bool = true,
+                to target: NSMenu? = nil,
+                _ handler: @escaping () -> Void
+            ) {
                 let item = NSMenuItem(title: title, action: #selector(menuAction(_:)), keyEquivalent: "")
                 item.target = self
                 item.isEnabled = isEnabled
                 item.representedObject = handler
-                menu.addItem(item)
+                (target ?? menu).addItem(item)
             }
 
             add(String(localized: "Send Message…", bundle: .module)) { [actions = parent.actions] in
                 actions.sendMessage(user)
             }
-            add(String(localized: "Start Chat", bundle: .module)) { [actions = parent.actions] in
+            add(
+                String(localized: "Start Chat", bundle: .module),
+                isEnabled: parent.actions.canStartChat && user.socket != parent.ownSocket
+            ) { [actions = parent.actions] in
                 actions.startPrivateChat(user)
+            }
+            let rooms = parent.actions.roomsToInvite(user)
+            if !rooms.isEmpty {
+                let submenu = NSMenu()
+                submenu.autoenablesItems = false
+                for room in rooms {
+                    add(room.title, to: submenu) { [actions = parent.actions] in
+                        actions.invite(user, room.chat)
+                    }
+                }
+                let item = NSMenuItem(
+                    title: String(localized: "Invite to", bundle: .module), action: nil, keyEquivalent: ""
+                )
+                item.submenu = submenu
+                menu.addItem(item)
             }
             add(String(localized: "Get Info…", bundle: .module)) { [actions = parent.actions] in
                 actions.getInfo(user)

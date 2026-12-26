@@ -11,8 +11,12 @@ import CommonTools
 /// drag-out fights its own click selection.
 public struct UserListInspector: View {
     @Bindable public var viewModel: UserListViewModel
+    /// Private rooms; the list shows the selected room's members.
+    public var privateChats: PrivateChatRooms?
     public var onSendMessage: (User) -> Void
     public var onStartPrivateChat: (User) -> Void
+    /// Whether the account may start private chats. Defaults `true` (fail-open).
+    public var canStartChat: Bool
     public var onGetInfo: (User) -> Void
     /// Edit the selected user's server account. The host resolves their
     /// login and opens the Admin module; guests (no account) surface a
@@ -46,6 +50,7 @@ public struct UserListInspector: View {
 
     public init(
         viewModel: UserListViewModel,
+        privateChats: PrivateChatRooms? = nil,
         bannerID: UInt16 = 0,
         onSendMessage: @escaping (User) -> Void,
         onStartPrivateChat: @escaping (User) -> Void = { _ in },
@@ -57,9 +62,12 @@ public struct UserListInspector: View {
         ownSocket: UInt16? = nil,
         canDisconnect: Bool = true,
         canEditAccounts: Bool = true,
+        canStartChat: Bool = true,
         fetchUserInfo: (@Sendable (User) async throws -> UserInfo)? = nil
     ) {
         self.viewModel = viewModel
+        self.privateChats = privateChats
+        self.canStartChat = canStartChat
         self.bannerID = bannerID
         self.onSendMessage = onSendMessage
         self.onStartPrivateChat = onStartPrivateChat
@@ -118,7 +126,7 @@ public struct UserListInspector: View {
             ActionButton(
                 title: "Start Chat",
                 systemImage: "bubble.left.and.bubble.right",
-                isEnabled: selectedUser != nil,
+                isEnabled: canStartChat && selectedUser != nil && selection != ownSocket,
                 bundle: .module
             ) {
                 if let user = selectedUser { onStartPrivateChat(user) }
@@ -170,7 +178,16 @@ public struct UserListInspector: View {
 
     private var selectedUser: User? {
         guard let socket = selection else { return nil }
-        return viewModel.users.first(where: { $0.socket == socket })
+        return users.first(where: { $0.socket == socket })
+    }
+
+    /// Everyone, or the selected private room's members as the roster
+    /// knows them.
+    private var users: [User] {
+        guard let room = privateChats?.selectedRoom else { return viewModel.users }
+        return room.members.map { member in
+            viewModel.users.first { $0.socket == member.socket } ?? member
+        }
     }
 
     // MARK: - List
@@ -188,7 +205,7 @@ public struct UserListInspector: View {
                 Divider()
             }
             UserTableView(
-                users: viewModel.users,
+                users: users,
                 blockedSockets: blockedSockets,
                 ownSocket: ownSocket,
                 selection: $selection,
@@ -199,14 +216,17 @@ public struct UserListInspector: View {
                     editAccount: onEditAccount,
                     disconnect: onDisconnect,
                     setBlocked: onSetBlocked,
+                    roomsToInvite: { privateChats?.rooms(toInvite: $0) ?? [] },
+                    invite: { user, chat in Task { await privateChats?.invite(user, to: chat) } },
+                    canStartChat: canStartChat,
                     canEditAccounts: canEditAccounts,
                     canDisconnect: canDisconnect
                 )
             )
             // Drop a stale selection when its user leaves.
-            .onChange(of: viewModel.users) { _, _ in
+            .onChange(of: users) { _, _ in
                 if let selectedSocket = selection,
-                   !viewModel.users.contains(where: { $0.socket == selectedSocket }) {
+                   !users.contains(where: { $0.socket == selectedSocket }) {
                     selection = nil
                 }
             }

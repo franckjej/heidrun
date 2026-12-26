@@ -6,6 +6,7 @@ project adheres to [Semantic Versioning](https://semver.org/).
 ## [Unreleased]
 
 ### Added
+- **Private chats:** join or decline invitations at the top of the Chat tab, start a chat from the user list, invite more people, and set a topic (heidrun-protocol 1.4.0).
 - **Block people:** right-click someone in the user list to drop their private messages and chat invitations. Remembered by nickname, per server.
 - **Refuse private messages or chat invitations** from everyone, with an optional auto-reply (Settings → Privacy, off by default).
 - **Retry failed downloads** (Settings → General, off by default): resumes a dropped file up to three times.

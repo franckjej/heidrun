@@ -36,6 +36,7 @@ final class ConnectionHandle: Identifiable {
     let client: any HotlineClient
     let userListVM: UserListViewModel
     let chatVM: ChatViewModel
+    let privateChats: PrivateChatRooms
     let filesVM: FilesViewModel
     let messagesVM: MessagesViewModel
     /// Drops unwanted messages and invitations before chat, messages,
@@ -161,6 +162,11 @@ final class ConnectionHandle: Identifiable {
         )
         self.messageFilter = messageFilter
         self.chatVM = ChatViewModel(client: client, events: messageFilter.makeStream(), defaults: defaults)
+        self.privateChats = PrivateChatRooms(
+            events: messageFilter.makeStream(),
+            actions: PrivateChatRooms.Actions(client: client),
+            defaults: defaults
+        )
         // Captured-on-init so the transfer-completion closure and every
         // coordinator post carry a stable identifier the notification
         // click handler can match against `id.uuidString`.
@@ -225,6 +231,7 @@ final class ConnectionHandle: Identifiable {
         if isBlocked {
             messageFilter.block(user)
             messagesVM.markRead(socket: user.socket)
+            privateChats.dropInvitations(from: user.socket)
         } else {
             messageFilter.unblock(user)
         }
@@ -237,6 +244,12 @@ final class ConnectionHandle: Identifiable {
         }
         chatVM.onAttention = { _ in
             attention.raise(ChatFeature.identifier)
+        }
+        privateChats.onUnread = {
+            attention.raise(ChatFeature.identifier)
+        }
+        privateChats.present = { [errorPresenter] error, title in
+            errorPresenter.present(error, title: title)
         }
         broadcastVM.onAttention = {
             attention.raise(ChatFeature.identifier)
@@ -315,6 +328,7 @@ final class ConnectionHandle: Identifiable {
         let fallbackNickname = settings.nickname.isEmpty ? NSFullUserName() : settings.nickname
         chatVM.localNickname = (rosterNickname?.isEmpty == false) ? rosterNickname! : fallbackNickname
         chatVM.start()
+        privateChats.start(roster: initialRoster, ownSocket: ownSocket)
         messagesVM.start()
         newsPlainVM.start()
         await soundCoordinator.start()
@@ -335,6 +349,7 @@ final class ConnectionHandle: Identifiable {
         filesVM.stopDownloadRetries()
         messageFilter.cancel()
         chatVM.cancel()
+        privateChats.cancel()
         messagesVM.cancel()
         newsPlainVM.cancel()
         soundCoordinator.cancel()

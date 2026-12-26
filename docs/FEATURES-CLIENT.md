@@ -73,7 +73,8 @@ servers that support it:
 ### Chat
 
 - **Public chat** — read the room, post your line (⌘-Return or the Send button).
-- **Private chat rooms**, including setting and editing the room subject.
+- **Private chat rooms** next to the public chat: accept or decline invitations,
+  invite people, set the room subject.
 - **Join / leave notices** and **timestamps**, both of which you can switch off
   in Settings if you like a quieter log.
 - **The user list** down the side: everyone online with their icon, nickname,

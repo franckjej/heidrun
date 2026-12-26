@@ -238,6 +238,12 @@ struct PrivateChatRoomsTests {
         #expect(room.title == "Plans")
     }
 
+    @Test("long titles are cut in the switcher")
+    func shortTitles() {
+        #expect(ChatRoomSwitcher.shortened("Plans") == "Plans")
+        #expect(ChatRoomSwitcher.shortened("abcdef", to: 5) == "abcd…")
+    }
+
     // MARK: Lines and unread
 
     @Test("a room shows its own lines, and who enters and leaves once")
