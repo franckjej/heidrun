@@ -38,6 +38,9 @@ final class ConnectionHandle: Identifiable {
     let chatVM: ChatViewModel
     let filesVM: FilesViewModel
     let messagesVM: MessagesViewModel
+    /// Drops unwanted messages and invitations before chat, messages,
+    /// sounds and notifications see them.
+    let messageFilter: MessageFilter
     /// News VMs hoisted here so the composer draft + browse state survive
     /// feature switches.
     let newsPlainVM: PlainNewsViewModel
@@ -129,7 +132,15 @@ final class ConnectionHandle: Identifiable {
         return false
     }
 
-    init(settings: ConnectionSettings, client: any HotlineClient, connectedAt: Date = .now) {
+    init(
+        settings: ConnectionSettings,
+        client: any HotlineClient,
+        connectedAt: Date = .now,
+        defaults: UserDefaults = AppDataEnvironment.defaults,
+        blockList: BlockList = .shared,
+        notificationService: any NotificationPosting = NotificationCenterService.shared,
+        playSound: @escaping @MainActor (SoundCue) -> Void = { SoundPlayer.shared.play($0) }
+    ) {
         let handleID = UUID()
         self.id = handleID
         self.connectedAt = connectedAt
@@ -139,7 +150,17 @@ final class ConnectionHandle: Identifiable {
         self.errorPresenter = presenter
         let userListVM = UserListViewModel(client: client)
         self.userListVM = userListVM
-        self.chatVM = ChatViewModel(client: client, defaults: AppDataEnvironment.defaults)
+        let messageFilter = MessageFilter(
+            events: client.events,
+            serverKey: NewsSurfaceMemory.serverKey(address: settings.address, port: settings.port),
+            blockList: blockList,
+            switches: { MessageFilter.Switches(defaults: defaults) },
+            sendMessage: { [client] message, socket in
+                try await client.sendPrivateMessage(message, to: socket)
+            }
+        )
+        self.messageFilter = messageFilter
+        self.chatVM = ChatViewModel(client: client, events: messageFilter.makeStream(), defaults: defaults)
         // Captured-on-init so the transfer-completion closure and every
         // coordinator post carry a stable identifier the notification
         // click handler can match against `id.uuidString`.
@@ -169,7 +190,13 @@ final class ConnectionHandle: Identifiable {
             },
             present: { [presenter] error in presenter.present(error) }
         )
-        self.messagesVM = MessagesViewModel(client: client, userList: userListVM)
+        self.messagesVM = MessagesViewModel(
+            events: messageFilter.makeStream(),
+            sendMessage: { [messageFilter] message, socket in
+                try await messageFilter.send(message, to: socket)
+            },
+            userList: userListVM
+        )
         self.newsPlainVM = PlainNewsViewModel(
             client: client,
             present: { [presenter] error in presenter.present(error) }
@@ -178,11 +205,12 @@ final class ConnectionHandle: Identifiable {
             client: client,
             present: { [presenter] error in presenter.present(error) }
         )
-        self.soundCoordinator = SoundCoordinator(client: client)
+        self.soundCoordinator = SoundCoordinator(events: messageFilter.makeStream(), play: playSound)
         self.notificationCoordinator = NotificationCoordinator(
-            client: client,
+            events: messageFilter.makeStream(),
             host: hostIdentity,
-            userList: userListVM
+            userList: userListVM,
+            service: notificationService
         )
         self.broadcastVM = BroadcastViewModel(client: client)
         self.adminVM = AdminViewModel(
@@ -190,6 +218,16 @@ final class ConnectionHandle: Identifiable {
             present: { [presenter] error in presenter.present(error) }
         )
         wireAttention()
+    }
+
+    /// Block or unblock a user. Their conversation stays.
+    func setBlocked(_ isBlocked: Bool, user: User) {
+        if isBlocked {
+            messageFilter.block(user)
+            messagesVM.markRead(socket: user.socket)
+        } else {
+            messageFilter.unblock(user)
+        }
     }
 
     private func wireAttention() {
@@ -269,6 +307,7 @@ final class ConnectionHandle: Identifiable {
         // each VM fired its own TX 300, landing within 2 ms of each
         // other on every connect.
         let initialRoster: [User] = (try? await client.fetchUserList()) ?? []
+        messageFilter.start(roster: initialRoster, ownSocket: ownSocket)
         chatVM.seed(initialRoster: initialRoster)
         // Prefer the roster's view of us — a URL connect has no nickname
         // in `settings`, and the server may have renamed us at login.
@@ -294,6 +333,7 @@ final class ConnectionHandle: Identifiable {
     func cancel() {
         attention.clearAll()
         filesVM.stopDownloadRetries()
+        messageFilter.cancel()
         chatVM.cancel()
         messagesVM.cancel()
         newsPlainVM.cancel()

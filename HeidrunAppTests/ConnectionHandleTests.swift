@@ -152,9 +152,11 @@ struct ConnectionHandleTests {
 /// Minimal fake client so `ConnectionHandle.init` can be exercised in a
 /// unit test. Every transaction is a no-op — the test never calls anything
 /// that hits the wire.
-private final class ConnectionHandleFakeClient: HotlineClient, @unchecked Sendable {
-    let events: AsyncStream<HotlineEvent>
-    private let continuation: AsyncStream<HotlineEvent>.Continuation
+final class ConnectionHandleFakeClient: HotlineClient, @unchecked Sendable {
+    /// Every read is a new subscription, as in the real client.
+    var events: AsyncStream<HotlineEvent> { broadcaster.makeStream() }
+    private let broadcaster = EventBroadcaster()
+    private let roster: [User]
 
     var connectionInfo: HotlineConnectionInfo {
         get async {
@@ -168,19 +170,18 @@ private final class ConnectionHandleFakeClient: HotlineClient, @unchecked Sendab
         }
     }
 
-    init() {
-        var stashedContinuation: AsyncStream<HotlineEvent>.Continuation!
-        self.events = AsyncStream { stashedContinuation = $0 }
-        self.continuation = stashedContinuation
+    init(roster: [User] = []) {
+        self.roster = roster
     }
 
-    func disconnect() async { continuation.finish() }
+    func emit(_ event: HotlineEvent) { broadcaster.yield(event) }
+    func disconnect() async { broadcaster.finish() }
     func requestAttention(_ flags: AttentionFlags) async {}
     func sendPing() async throws {}
     func login(name: String, password: String, nickname: String, icon: UInt16, emoji: String?) async throws {}
     func agreeToAgreement(nickname: String, icon: UInt16, emoji: String?) async throws {}
     func changeNickname(_ nickname: String, icon: UInt16, emoji: String?, persist: Bool) async throws {}
-    func fetchUserList() async throws -> [User] { [] }
+    func fetchUserList() async throws -> [User] { roster }
     func fetchUserInfo(socket: UInt16) async throws -> UserInfo {
         UserInfo(user: User(socket: socket), infoText: "")
     }

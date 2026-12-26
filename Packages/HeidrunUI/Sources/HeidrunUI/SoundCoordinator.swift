@@ -1,24 +1,28 @@
 import Foundation
 import HeidrunCore
 
-/// Bridges the `HotlineClient` event stream into `SoundPlayer` calls. One
+/// Bridges a connection's event stream into `SoundPlayer` calls. One
 /// coordinator per connected session, started and cancelled at connection
 /// scope by `ConnectionHandle` so cues keep firing across module switches,
 /// mirroring `UserListViewModel`.
 @MainActor
 public final class SoundCoordinator {
-    private let client: any HotlineClient
+    private let events: AsyncStream<HotlineEvent>
+    private let play: @MainActor (SoundCue) -> Void
     private var listenTask: Task<Void, Never>?
 
-    public init(client: any HotlineClient) {
-        self.client = client
+    public init(
+        events: AsyncStream<HotlineEvent>,
+        play: @escaping @MainActor (SoundCue) -> Void = { SoundPlayer.shared.play($0) }
+    ) {
+        self.events = events
+        self.play = play
     }
 
     public func start() async {
-        listenTask?.cancel()
-        let stream = client.events
-        listenTask = Task { [weak self] in
-            for await event in stream {
+        guard listenTask == nil else { return }
+        listenTask = Task { [weak self, events] in
+            for await event in events {
                 if Task.isCancelled { break }
                 self?.handle(event)
             }
@@ -33,13 +37,13 @@ public final class SoundCoordinator {
     private func handle(_ event: HotlineEvent) {
         switch event {
         case .chatReceived:
-            SoundPlayer.shared.play(.chatPost)
+            play(.chatPost)
         case .privateChatInvited:
-            SoundPlayer.shared.play(.doorbell)
+            play(.doorbell)
         case .newsPosted:
-            SoundPlayer.shared.play(.news)
+            play(.news)
         case .messageReceived, .broadcastReceived:
-            SoundPlayer.shared.play(.serverMessage)
+            play(.serverMessage)
         case .agreementReceived, .disconnected, .privateChatJoined,
              .privateChatLeft, .privateChatSubjectChanged,
              .transferQueueUpdated, .userChanged, .userLeft,

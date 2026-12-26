@@ -150,11 +150,12 @@ public final class ChatViewModel {
 
     public convenience init(
         client: any HotlineClient,
+        events: AsyncStream<HotlineEvent>? = nil,
         chatScope: ChatID? = nil,
         defaults: UserDefaults = .standard
     ) {
         self.init(
-            events: client.events,
+            events: events ?? client.events,
             sendChat: { [client] message, chat, isAction in
                 try await client.sendChat(message, in: chat, isAction: isAction)
             },

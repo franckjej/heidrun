@@ -19,6 +19,12 @@ public struct UserListInspector: View {
     /// message instead.
     public var onEditAccount: (User) -> Void
     public var onDisconnect: (User) -> Void
+    /// Block (`true`) or unblock (`false`) a user.
+    public var onSetBlocked: (Bool, User) -> Void
+    /// Marked in the list and offered "Unblock".
+    public var blockedSockets: Set<UInt16>
+    /// Our own row; can't be blocked.
+    public var ownSocket: UInt16?
     /// Whether the connected account may administer accounts. Drives the
     /// enabled state of the "Edit Account" button (which opens the account
     /// editor). UI hint from "User Access"; the server still enforces it.
@@ -46,6 +52,9 @@ public struct UserListInspector: View {
         onGetInfo: @escaping (User) -> Void,
         onEditAccount: @escaping (User) -> Void = { _ in },
         onDisconnect: @escaping (User) -> Void = { _ in },
+        onSetBlocked: @escaping (Bool, User) -> Void = { _, _ in },
+        blockedSockets: Set<UInt16> = [],
+        ownSocket: UInt16? = nil,
         canDisconnect: Bool = true,
         canEditAccounts: Bool = true,
         fetchUserInfo: (@Sendable (User) async throws -> UserInfo)? = nil
@@ -57,6 +66,9 @@ public struct UserListInspector: View {
         self.onGetInfo = onGetInfo
         self.onEditAccount = onEditAccount
         self.onDisconnect = onDisconnect
+        self.onSetBlocked = onSetBlocked
+        self.blockedSockets = blockedSockets
+        self.ownSocket = ownSocket
         self.canDisconnect = canDisconnect
         self.canEditAccounts = canEditAccounts
         self.fetchUserInfo = fetchUserInfo
@@ -177,6 +189,8 @@ public struct UserListInspector: View {
             }
             UserTableView(
                 users: viewModel.users,
+                blockedSockets: blockedSockets,
+                ownSocket: ownSocket,
                 selection: $selection,
                 actions: UserRowActions(
                     sendMessage: onSendMessage,
@@ -184,6 +198,7 @@ public struct UserListInspector: View {
                     getInfo: onGetInfo,
                     editAccount: onEditAccount,
                     disconnect: onDisconnect,
+                    setBlocked: onSetBlocked,
                     canEditAccounts: canEditAccounts,
                     canDisconnect: canDisconnect
                 )

@@ -616,6 +616,22 @@
         }
       }
     },
+    "Blocked people" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Blockierte Personen"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ブロックしたユーザ"
+          }
+        }
+      }
+    },
     "Board" : {
       "localizations" : {
         "de" : {
@@ -1968,6 +1984,22 @@
         }
       }
     },
+    "Everyone" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alle"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "すべてのユーザ"
+          }
+        }
+      }
+    },
     "Export Bookmark" : {
       "localizations" : {
         "de" : {
@@ -2916,6 +2948,22 @@
         }
       }
     },
+    "Nobody is blocked. To block someone, right-click them in a server's user list." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Niemand ist blockiert. Um jemanden zu blockieren, klicken Sie in der Benutzerliste eines Servers mit der rechten Maustaste auf die Person."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ブロックしているユーザはいません。ブロックするには、サーバのユーザリストで相手を右クリックします。"
+          }
+        }
+      }
+    },
     "None" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -3105,6 +3153,22 @@
         }
       }
     },
+    "People you've written to since connecting can still answer. Broadcasts always arrive." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Personen, denen Sie seit dem Verbinden geschrieben haben, können weiterhin antworten. Rundsendungen kommen immer an."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "接続後に自分からメッセージを送った相手は返信できます。ブロードキャストは常に届きます。"
+          }
+        }
+      }
+    },
     "Pick a feature" : {
       "localizations" : {
         "de" : {
@@ -3275,6 +3339,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "プレビュー"
+          }
+        }
+      }
+    },
+    "Privacy" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Privatsphäre"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "プライバシー"
           }
         }
       }
@@ -3537,6 +3617,38 @@
         }
       }
     },
+    "Refuse private chat invitations" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Einladungen zu privaten Chats ablehnen"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "プライベートチャットへの招待を拒否"
+          }
+        }
+      }
+    },
+    "Refuse private messages" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Private Nachrichten ablehnen"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "プライベートメッセージを拒否"
+          }
+        }
+      }
+    },
     "Remember password" : {
       "localizations" : {
         "de" : {
@@ -3755,6 +3867,38 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "「%@」を置き換えますか？"
+          }
+        }
+      }
+    },
+    "Reply automatically" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Automatisch antworten"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "自動で返信"
+          }
+        }
+      }
+    },
+    "Reply text" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Antworttext"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "返信の内容"
           }
         }
       }
@@ -4117,6 +4261,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "キープアライブの ping を送信"
+          }
+        }
+      }
+    },
+    "Sent once to each person whose message is refused." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geht einmal an jede Person, deren Nachricht abgelehnt wird."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "メッセージを拒否した相手に 1 回だけ送信します。"
           }
         }
       }
@@ -5235,6 +5395,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "サウンドを再生するイベント。"
+          }
+        }
+      }
+    },
+    "Who can contact you directly." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wer Sie direkt kontaktieren kann."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "自分に直接連絡できる相手。"
           }
         }
       }

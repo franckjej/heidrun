@@ -116,6 +116,17 @@ enum AppStorageKeys {
     /// Default on. Applies to new connections.
     static let sendKeepalive = "Heidrun.sendKeepalive"
 
+    /// Drop private messages, except from people the user has written to.
+    /// Default off.
+    static let refusePrivateMessages = "Heidrun.refusePrivateMessages"
+
+    /// Answer refused messages with `autoReplyText`. Default off.
+    static let autoReplyEnabled = "Heidrun.autoReplyEnabled"
+    static let autoReplyText = "Heidrun.autoReplyText"
+
+    /// Drop private chat invitations. Default off.
+    static let refuseChatInvitations = "Heidrun.refuseChatInvitations"
+
     /// `SettingsPane` raw value the Settings window reopens on.
     static let settingsSelectedPane = "Heidrun.settingsSelectedPane"
 }

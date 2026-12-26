@@ -13,6 +13,7 @@ struct UserRowActions {
     var getInfo: (User) -> Void
     var editAccount: (User) -> Void
     var disconnect: (User) -> Void
+    var setBlocked: (Bool, User) -> Void
     /// Privilege gates (UI hint; the server still enforces). Default `true`
     /// so callers that don't gate behave as before.
     var canEditAccounts: Bool = true
@@ -27,6 +28,8 @@ struct UserRowActions {
 /// `FileTableView`. Single selection (the selected user's socket).
 struct UserTableView: NSViewRepresentable {
     let users: [User]
+    let blockedSockets: Set<UInt16>
+    let ownSocket: UInt16?
     @Binding var selection: UInt16?
     let actions: UserRowActions
 
@@ -102,7 +105,7 @@ struct UserTableView: NSViewRepresentable {
         // into SwiftUI mid-update.
         context.coordinator.beginProgrammaticSelection()
         defer { context.coordinator.endProgrammaticSelection() }
-        context.coordinator.apply(users: users, to: tableView)
+        context.coordinator.apply(users: users, blockedSockets: blockedSockets, to: tableView)
 
         if let row = users.firstIndex(where: { $0.socket == selection }) {
             if tableView.selectedRow != row {
@@ -135,6 +138,7 @@ struct UserTableView: NSViewRepresentable {
         var parent: UserTableView
         weak var tableView: NSTableView?
         private var users: [User] = []
+        private var blockedSockets: Set<UInt16> = []
         private var applyingSelection = false
         /// Last `ContentSize` we applied. `nil` = "haven't applied
         /// anything yet" so the first updateNSView always reloads.
@@ -148,9 +152,10 @@ struct UserTableView: NSViewRepresentable {
         func beginProgrammaticSelection() { applyingSelection = true }
         func endProgrammaticSelection() { applyingSelection = false }
 
-        func apply(users newValue: [User], to tableView: NSTableView) {
-            guard users != newValue else { return }
-            users = newValue
+        func apply(users newUsers: [User], blockedSockets newBlocked: Set<UInt16>, to tableView: NSTableView) {
+            guard users != newUsers || blockedSockets != newBlocked else { return }
+            users = newUsers
+            blockedSockets = newBlocked
             tableView.reloadData()
         }
 
@@ -185,7 +190,7 @@ struct UserTableView: NSViewRepresentable {
             let cell = (tableView.makeView(withIdentifier: identifier, owner: self) as? UserCellView)
                 ?? UserCellView(identifier: identifier)
             cell.apply(contentSize: parent.contentSize)
-            cell.configure(user: users[row])
+            cell.configure(user: users[row], isBlocked: blockedSockets.contains(users[row].socket))
             return cell
         }
 
@@ -261,6 +266,15 @@ struct UserTableView: NSViewRepresentable {
             add(String(localized: "Copy Nickname", bundle: .module)) { [weak self] in
                 self?.copy(user)
             }
+            let isBlocked = blockedSockets.contains(user.socket)
+            add(
+                isBlocked
+                    ? String(localized: "Unblock", bundle: .module)
+                    : String(localized: "Block", bundle: .module),
+                isEnabled: user.socket != parent.ownSocket
+            ) { [actions = parent.actions] in
+                actions.setBlocked(!isBlocked, user)
+            }
             menu.addItem(.separator())
             add(
                 String(localized: "Disconnect…", bundle: .module),
@@ -277,17 +291,21 @@ struct UserTableView: NSViewRepresentable {
 }
 
 /// Roster cell: avatar (emoji / bundled icon / SF Symbol fallback) +
-/// nickname (server-tinted) over an optional status suffix. Uses the
+/// nickname (server-tinted), plus a raised hand for blocked users. Uses the
 /// standard `NSTableView` selection highlight, flipping the labels to
 /// white while the row is emphasized.
 final class UserCellView: NSTableCellView {
     private let avatarImageView = NSImageView()
     private let avatarEmojiLabel = NSTextField(labelWithString: "")
     private let nameLabel = NSTextField(labelWithString: "")
+    private let blockedImageView = NSImageView()
     private var nameColor: NSColor = .labelColor
 
     private var avatarWidthConstraint: NSLayoutConstraint?
     private var avatarHeightConstraint: NSLayoutConstraint?
+    /// Exactly one is active: the name ends at the cell edge or at the hand.
+    private var nameToEdge: NSLayoutConstraint?
+    private var nameToHand: NSLayoutConstraint?
     private var currentSize: ContentSize = .default
 
     init(identifier: NSUserInterfaceItemIdentifier) {
@@ -310,6 +328,22 @@ final class UserCellView: NSTableCellView {
         addSubview(avatarImageView)
         addSubview(avatarEmojiLabel)
         addSubview(nameLabel)
+
+        let blockedLabel = String(localized: "Blocked", bundle: .module)
+        blockedImageView.image = NSImage(systemSymbolName: "hand.raised", accessibilityDescription: blockedLabel)
+        blockedImageView.toolTip = blockedLabel
+        blockedImageView.isHidden = true
+        blockedImageView.translatesAutoresizingMaskIntoConstraints = false
+        blockedImageView.setContentHuggingPriority(.required, for: .horizontal)
+        blockedImageView.setContentCompressionResistancePriority(.required, for: .horizontal)
+        addSubview(blockedImageView)
+        let nameToEdge = nameLabel.trailingAnchor.constraint(
+            equalTo: trailingAnchor, constant: -Spacing.xsmall.rawValue
+        )
+        self.nameToEdge = nameToEdge
+        nameToHand = nameLabel.trailingAnchor.constraint(
+            equalTo: blockedImageView.leadingAnchor, constant: -Spacing.xsmall.rawValue
+        )
 
         let avatarWidth = avatarImageView.widthAnchor.constraint(
             equalToConstant: currentSize.iconSize
@@ -334,10 +368,13 @@ final class UserCellView: NSTableCellView {
             nameLabel.leadingAnchor.constraint(
                 equalTo: avatarImageView.trailingAnchor, constant: Spacing.xsmall.rawValue
             ),
-            nameLabel.trailingAnchor.constraint(
+            nameToEdge,
+            nameLabel.centerYAnchor.constraint(equalTo: centerYAnchor),
+
+            blockedImageView.trailingAnchor.constraint(
                 equalTo: trailingAnchor, constant: -Spacing.xsmall.rawValue
             ),
-            nameLabel.centerYAnchor.constraint(equalTo: centerYAnchor)
+            blockedImageView.centerYAnchor.constraint(equalTo: centerYAnchor)
         ])
     }
 
@@ -358,7 +395,12 @@ final class UserCellView: NSTableCellView {
         fatalError("init(coder:) has not been implemented")
     }
 
-    func configure(user: User) {
+    func configure(user: User, isBlocked: Bool) {
+        blockedImageView.isHidden = !isBlocked
+        // Deactivate first, so both are never active together.
+        (isBlocked ? nameToEdge : nameToHand)?.isActive = false
+        (isBlocked ? nameToHand : nameToEdge)?.isActive = true
+
         if let emoji = EmojiAvatar.sanitized(user.emoji) {
             avatarEmojiLabel.stringValue = emoji
             avatarEmojiLabel.isHidden = false
@@ -397,6 +439,7 @@ final class UserCellView: NSTableCellView {
     private func updateColors() {
         let emphasized = backgroundStyle == .emphasized
         nameLabel.textColor = emphasized ? .white : nameColor
+        blockedImageView.contentTintColor = emphasized ? .white : .secondaryLabelColor
     }
 
     // MARK: Tints (NSColor mirrors of UserListInspector's SwiftUI tints)
