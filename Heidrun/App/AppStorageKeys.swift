@@ -108,4 +108,7 @@ enum AppStorageKeys {
     /// literal in `HeidrunUI.ContentSizeReader.storageKey` so HeidrunUI
     /// doesn't have to import the app target.
     static let contentSize = "Heidrun.contentSize"
+
+    /// `SettingsPane` raw value the Settings window reopens on.
+    static let settingsSelectedPane = "Heidrun.settingsSelectedPane"
 }

@@ -110,6 +110,14 @@ struct HeidrunMainApp: App {
                     Label("About Heidrun…", systemImage: "info.circle")
                 }
             }
+            CommandGroup(replacing: .appSettings) {
+                Button {
+                    SettingsWindowController.open()
+                } label: {
+                    Label("Settings…", systemImage: "gearshape")
+                }
+                .keyboardShortcut(",", modifiers: .command)
+            }
             // File → New / Open are provided by DocumentGroup. We replace
             // the rest of `.saveItem` (Save / Save As / Duplicate / Rename
             // / Move To / Revert To) which don't fit our bookmark-as-doc
@@ -205,12 +213,6 @@ struct HeidrunMainApp: App {
         }
         .defaultSize(width: 880, height: 480)
         .commandsRemoved()
-
-        Settings {
-            SettingsView()
-                .heidrunContentSizeFromStorage()
-                .defaultAppStorage(AppDataEnvironment.defaults)
-        }
     }
 }
 
