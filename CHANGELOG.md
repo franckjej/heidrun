@@ -5,6 +5,12 @@ project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Changed
+- **New Settings window:** resizable, with a sidebar and eight panes instead of nine tabs. All settings keep their values.
+
+### Fixed
+- **Help → Settings** describes the settings that exist.
+
 ## [1.8.1] — 2026-11-12
 
 ### Changed

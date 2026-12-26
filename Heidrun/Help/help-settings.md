@@ -1,34 +1,42 @@
 # Settings
 
-Settings live in the standard macOS Preferences window (**Heidrun → Settings…**, ⌘,). They're organised into a few groups.
+Open Settings with **Heidrun → Settings…** (⌘,). Pick a pane in the sidebar; changes apply immediately unless noted.
 
 ## General
 
-- **Default nickname** and **default icon** are pre-filled into the Connect form for new connections (bookmarks override them per server).
-- **Reopen connections on launch** restores whatever servers you were connected to when you last quit. Disabling this clears the saved snapshot at quit and starts the next launch with no live windows.
-- **Auto-reconnect on network drop** controls whether Heidrun retries a connection that died unexpectedly. The backoff schedule is fixed (the coordinator caps retries) — you can disable it entirely if you prefer manual control.
+- **Reopen previous connections on launch** opens the servers you were connected to when you quit, one window each.
+- **Remember recent servers** fills File → Recent Servers. Turning it off offers to clear the list.
+- **Download folder** is where downloads land. Unfinished files carry the `.heidrunpart` extension; double-click one to resume it.
+- **Warn before closing a connected window or quitting** asks before you lose a connection. An unanswered quit prompt quits by itself after the time you choose, and you can skip it when logging out, restarting or shutting down.
 
-## Downloads
+## Identity
 
-- **Download location** — the folder partial and finished downloads land in. Heidrun needs filesystem access to write there; the first time you change it the system asks for permission.
-- **Retry failed downloads** automatically restarts a transfer once if the server drops the side-channel TCP. Honoured by the existing resume mechanism (the partial file's xattr remembers the source).
-- **Use `.heidrunpart` extension while downloading** keeps Finder and Spotlight from treating an in-progress file as the real thing.
+Nickname, icon and emoji are used wherever a bookmark doesn't set its own. A new icon or emoji is sent to servers you're connected to right away. The banner is only visible to you.
+
+## Appearance
+
+**Content density** sets the text size and row spacing of lists, chat and news. **System Setting** follows the macOS sidebar icon size. **Body size** fine-tunes the chosen density.
+
+## Chat & News
+
+- **Timestamps**, **join / leave notifications** and **recently sent messages** (press ↑ in the chat input) can be turned on or off.
+- **Download board and threaded news automatically** fetches both when you first open News.
+- **Default news view** picks what News opens with. Automatic opens threaded news, or the board when threaded news is empty.
 
 ## Notifications
 
-- **Show banners** controls whether Heidrun posts macOS notifications for chat, private messages, file completions, etc. Per-event toggles let you mute specific kinds without disabling all notifications.
-- **Bounce Dock** flashes the Dock icon when something noteworthy happens while the app is in the background.
+Choose which events post a macOS notification. macOS asks for permission the first time; if you declined, the pane links to System Settings. **Attention** covers the Dock icon, sidebar badges and the window title.
 
-The first time Heidrun posts a notification, macOS prompts for permission — granted at the OS level, never inside the app.
+## Sounds
 
-## Privacy
+Turn all sounds off, or individual ones. **Play** previews a sound.
 
-- **Block private messages from non-contacts** ignores PMs from anyone you haven't deliberately exchanged messages with.
-- **Send keepalive pings** keeps the connection lively on servers with strict idle timeouts. The protocol's ping (transaction 500) is sent every 30 seconds when enabled.
+## Connection
 
-## Advanced
+- **Default port** is used for new connections. Hotline servers normally listen on 5500.
+- **Auto-reconnect** tries again after an unexpected disconnect, as often and as far apart as you set. Kicks and failed logins aren't retried. A bookmark can override this.
+- **Require Touch ID for saved passwords** asks once per server each time Heidrun runs.
 
-- **String encoding** defaults to **macOS Roman** for compatibility with old Hotline servers. Modern servers may speak UTF-8 — switch if you see garbled non-ASCII names or chat.
-- **Resource fork policy** is "drop" — modern macOS doesn't use them and Heidrun doesn't round-trip them. The setting exists for completeness; leave it on the default.
+## Developer
 
-Settings are stored in your app's `UserDefaults`; resetting to defaults via `defaults delete <bundle>` is **not** safe — that wipes bookmarks, saved sessions, and every other `@AppStorage` value. To reset window state alone, clear `~/Library/Saved Application State/<bundle>.savedState` instead.
+**Enable protocol console** adds Window → Protocol Console, which lists every Hotline transaction. It applies to new connections.
