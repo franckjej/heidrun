@@ -32,6 +32,14 @@ Choose which events post a macOS notification. macOS asks for permission the fir
 
 Turn all sounds off, or individual ones. **Play** previews a sound.
 
+## Privacy
+
+- **Refuse private messages** drops private messages from everyone except people you've written to since connecting. **Reply automatically** answers each refused person once with your text.
+- **Refuse private chat invitations** drops invitations from everyone.
+- **Blocked people** lists the nicknames you've blocked, per server. To block someone, right-click them in the user list and choose **Block**. Their messages and invitations are dropped without telling them, also after they reconnect under the same nickname. Common nicknames such as "guest" are only blocked until that person disconnects.
+
+Broadcasts always arrive.
+
 ## Connection
 
 - **Default port** is used for new connections. Hotline servers normally listen on 5500.
