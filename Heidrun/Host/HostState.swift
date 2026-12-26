@@ -593,7 +593,8 @@ final class HostState {
         return try await HotlineNetworkClient.connect(
             settings: settings,
             trustEvaluator: evaluator,
-            packetObserver: observer
+            packetObserver: observer,
+            sendsKeepalive: defaults.object(forKey: AppStorageKeys.sendKeepalive) as? Bool ?? true
         )
     }
 

@@ -4105,6 +4105,22 @@
         }
       }
     },
+    "Send keep-alive pings" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keep-Alive-Pings senden"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "キープアライブの ping を送信"
+          }
+        }
+      }
+    },
     "Server" : {
       "localizations" : {
         "de" : {
@@ -4495,6 +4511,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "顔と感情"
+          }
+        }
+      }
+    },
+    "Some servers drop quiet clients without them. Applies to new connections." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ohne sie trennen manche Server inaktive Clients. Gilt für neue Verbindungen."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "送信しないと、操作のないクライアントを切断するサーバがあります。新しい接続に適用されます。"
           }
         }
       }

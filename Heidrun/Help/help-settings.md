@@ -35,6 +35,7 @@ Turn all sounds off, or individual ones. **Play** previews a sound.
 ## Connection
 
 - **Default port** is used for new connections. Hotline servers normally listen on 5500.
+- **Send keep-alive pings** contacts the server every 30 seconds so it doesn't drop an idle connection. Applies to new connections.
 - **Auto-reconnect** tries again after an unexpected disconnect, as often and as far apart as you set. Kicks and failed logins aren't retried. A bookmark can override this.
 - **Require Touch ID for saved passwords** asks once per server each time Heidrun runs.
 
