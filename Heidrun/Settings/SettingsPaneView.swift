@@ -30,6 +30,8 @@ struct SettingsPaneView: View {
             NotificationsSettingsPane()
         case .sounds:
             SoundsSettingsPane()
+        case .privacy:
+            PrivacySettingsPane()
         case .connection:
             ConnectionSettingsPane()
         case .developer:

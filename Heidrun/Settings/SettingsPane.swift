@@ -24,7 +24,7 @@ enum SettingsTint {
 
 /// The Settings panes, in sidebar order. Raw values are persisted.
 enum SettingsPane: String, CaseIterable {
-    case general, identity, appearance, chatNews, notifications, sounds, connection, developer
+    case general, identity, appearance, chatNews, notifications, sounds, privacy, connection, developer
 
     var title: String {
         switch self {
@@ -40,6 +40,8 @@ enum SettingsPane: String, CaseIterable {
             return String(localized: "Notifications")
         case .sounds:
             return String(localized: "Sounds")
+        case .privacy:
+            return String(localized: "Privacy")
         case .connection:
             return String(localized: "Connection")
         case .developer:
@@ -61,6 +63,8 @@ enum SettingsPane: String, CaseIterable {
             return String(localized: "What Heidrun tells you about, and how it gets your attention.")
         case .sounds:
             return String(localized: "Which events play a sound.")
+        case .privacy:
+            return String(localized: "Who can contact you directly.")
         case .connection:
             return String(localized: "Server defaults, reconnecting, and saved passwords.")
         case .developer:
@@ -82,6 +86,8 @@ enum SettingsPane: String, CaseIterable {
             return "bell"
         case .sounds:
             return "speaker.wave.2"
+        case .privacy:
+            return "hand.raised"
         case .connection:
             return "network"
         case .developer:
@@ -95,7 +101,7 @@ enum SettingsPane: String, CaseIterable {
             return .behaviour
         case .connection:
             return .network
-        case .developer:
+        case .privacy, .developer:
             return .sensitive
         }
     }
