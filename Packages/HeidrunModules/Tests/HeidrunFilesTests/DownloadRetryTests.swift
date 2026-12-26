@@ -14,9 +14,9 @@ struct DownloadRetryTests {
     }
 
     private actor RequestLog {
-        private(set) var offsets: [UInt32] = []
+        private(set) var offsets: [UInt64] = []
 
-        func record(_ offset: UInt32) -> Int {
+        func record(_ offset: UInt64) -> Int {
             offsets.append(offset)
             return offsets.count
         }
@@ -170,7 +170,21 @@ struct DownloadRetryTests {
         #expect(try Data(contentsOf: target) == Data("abcdefgh".utf8))
     }
 
-    @Test("full-size and over-4-GiB partials are not retried")
+    @Test("a manual resume over 4 GiB asks for the full 64-bit offset")
+    func resumesBeyondFourGiB() async throws {
+        let fixture = try makeFixture([.finish("")])
+        defer { try? FileManager.default.removeItem(at: fixture.folder) }
+        let offset: UInt64 = 0x1_0001_0000
+        let partial = fixture.folder.appendingPathComponent("movie.mov.heidrunpart")
+        try Data().write(to: partial)
+        let sparse = try FileHandle(forWritingTo: partial)
+        try sparse.truncate(atOffset: offset)
+        try sparse.close()
+        await fixture.viewModel.download(RemoteFile(name: "movie.mov", size: offset + 8), mode: .resume)
+        #expect(await fixture.log.offsets == [offset])
+    }
+
+    @Test("full-size partials are not retried, over-4-GiB ones are")
     func sizeLimits() {
         let fourGiB = UInt64(UInt32.max)
         func retryable(partial: UInt64, expected: UInt64) -> Bool {
@@ -181,7 +195,7 @@ struct DownloadRetryTests {
         #expect(retryable(partial: 10, expected: 20))
         #expect(!retryable(partial: 20, expected: 20))
         #expect(retryable(partial: fourGiB, expected: fourGiB * 2))
-        #expect(!retryable(partial: fourGiB + 1, expected: fourGiB * 2))
+        #expect(retryable(partial: fourGiB + 1, expected: fourGiB * 2))
     }
 
     @Test("only dropped connections are retried")

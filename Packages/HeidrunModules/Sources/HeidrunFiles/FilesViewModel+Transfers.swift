@@ -8,8 +8,9 @@ import HeidrunUI
 extension FilesViewModel {
     public enum DownloadMode: Sendable {
         case fresh
-        /// Use the existing on-disk size as `dataForkOffset`; new bytes
-        /// append. Nothing on disk → equivalent to `.fresh`.
+        /// Use the `.heidrunpart` size as `dataForkOffset`; new bytes
+        /// append. No partial → equivalent to `.fresh`, unless the file
+        /// is already complete.
         case resume
     }
 
@@ -68,7 +69,6 @@ extension FilesViewModel {
 
         let urls = PartialDownloadURL(finalDestination: folder.appendingPathComponent(entry.name))
         let onDiskSize = Self.partialSize(at: urls.partial)
-        let legacySize = Self.partialSize(at: urls.final)
 
         let existingSize: UInt64
         switch mode {
@@ -77,20 +77,20 @@ extension FilesViewModel {
             // Drop any previous-run partial so fresh bytes don't append
             // onto stale ones.
             try? FileManager.default.removeItem(at: urls.partial)
-        case .resume where previousID != nil:
-            // Never the finished file's size: after Replace that's the old file.
-            existingSize = onDiskSize
         case .resume:
-            existingSize = onDiskSize > 0 ? onDiskSize : legacySize
-            if existingSize > 0, existingSize >= UInt64(entry.size) {
+            // Only a partial is resumed. A shorter finished file may be
+            // another version, so it's downloaded afresh.
+            existingSize = onDiskSize
+            let hasPartial = FileManager.default.fileExists(atPath: urls.partial.path)
+            let localSize = hasPartial ? onDiskSize : Self.partialSize(at: urls.final)
+            if previousID == nil, localSize > 0, localSize >= UInt64(entry.size) {
                 return
             }
         }
 
-        let resumeOffset = UInt32(clamping: existingSize)
         let handle: TransferHandle
         do {
-            handle = try await beginDownload(path, entry.name, resumeOffset)
+            handle = try await beginDownload(path, entry.name, existingSize)
         } catch {
             if let previousID {
                 await retryOrFail(error, transferID: previousID, urls: urls)

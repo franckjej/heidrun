@@ -163,7 +163,7 @@ public final class FilesViewModel {
     let setCommentAt: @Sendable (RemotePath, String, String) async throws -> Void
     let moveEntryAt: @Sendable (RemotePath, String, RemotePath) async throws -> Void
     let fetchFileInfoAt: @Sendable (RemotePath, String) async throws -> RemoteFileInfo
-    let beginDownload: @Sendable (RemotePath, String, UInt32) async throws -> TransferHandle
+    let beginDownload: @Sendable (RemotePath, String, UInt64) async throws -> TransferHandle
     let beginUpload: @Sendable (RemotePath, String, UInt64, Bool) async throws -> TransferHandle
     /// Whether the connected server negotiated large-file (>4 GiB) support.
     let largeFilesSupported: @Sendable () async -> Bool
@@ -202,7 +202,7 @@ public final class FilesViewModel {
         setCommentAt: @escaping @Sendable (RemotePath, String, String) async throws -> Void,
         moveEntryAt: @escaping @Sendable (RemotePath, String, RemotePath) async throws -> Void,
         fetchFileInfoAt: @escaping @Sendable (RemotePath, String) async throws -> RemoteFileInfo,
-        beginDownload: @escaping @Sendable (RemotePath, String, UInt32) async throws -> TransferHandle,
+        beginDownload: @escaping @Sendable (RemotePath, String, UInt64) async throws -> TransferHandle,
         beginUpload: @escaping @Sendable (RemotePath, String, UInt64, Bool) async throws -> TransferHandle,
         largeFilesSupported: @escaping @Sendable () async -> Bool = { false },
         beginFolderUpload: @escaping @Sendable (RemotePath, String, UInt64, UInt16, Bool) async throws -> TransferHandle
@@ -282,7 +282,7 @@ public final class FilesViewModel {
                 try await client.fetchFileInfo(at: path, name: name)
             },
             beginDownload: { [client] path, name, offset in
-                try await client.startDownload(at: path, name: name, dataForkOffset: offset, resourceForkOffset: 0)
+                try await client.startDownload(at: path, name: name, resumingAt: offset)
             },
             beginUpload: { [client] path, name, size, resume in
                 try await client.startUpload(at: path, name: name, size: size, resume: resume)

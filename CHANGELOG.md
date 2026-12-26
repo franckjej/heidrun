@@ -14,6 +14,8 @@ project adheres to [Semantic Versioning](https://semver.org/).
 
 ### Fixed
 - **Help → Settings** describes the settings that exist.
+- **Resuming a download past 4 GiB** continues at the right byte; before, the finished file was corrupt (heidrun-protocol 1.3.0).
+- **Resume without a partial file** downloads the file afresh; before, it could end up corrupt.
 
 ## [1.8.1] — 2026-11-12
 
