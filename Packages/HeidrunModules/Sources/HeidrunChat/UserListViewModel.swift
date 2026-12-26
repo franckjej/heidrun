@@ -65,12 +65,6 @@ public final class UserListViewModel {
         try await client.fetchUserInfo(socket: socket)
     }
 
-    /// Open a private chat with `socket`. Returns the new chat's id so the
-    /// host can spin up a chat surface for it.
-    public func startPrivateChat(with socket: UInt16) async throws -> ChatID {
-        try await client.createPrivateChat(with: socket)
-    }
-
     /// Disconnect (kick) `socket`. Passes `ban: false` so this is a
     /// soft-kick without adding to the server's ban list.
     public func disconnect(socket: UInt16) async throws {

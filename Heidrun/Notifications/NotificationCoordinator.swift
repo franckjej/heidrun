@@ -80,7 +80,7 @@ final class NotificationCoordinator {
             await service.post(.broadcast(text: text), host: host)
 
         case .disconnected, .agreementReceived, .chatReceived,
-             .privateChatJoined, .privateChatLeft,
+             .privateChatJoined, .privateChatLeft, .privateChatJoinRefused,
              .privateChatSubjectChanged, .transferQueueUpdated,
              .userChanged, .userLeft, .userListReceived, .userAccessReceived:
             break

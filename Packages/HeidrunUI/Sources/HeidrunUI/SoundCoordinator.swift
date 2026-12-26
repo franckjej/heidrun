@@ -45,7 +45,7 @@ public final class SoundCoordinator {
         case .messageReceived, .broadcastReceived:
             play(.serverMessage)
         case .agreementReceived, .disconnected, .privateChatJoined,
-             .privateChatLeft, .privateChatSubjectChanged,
+             .privateChatLeft, .privateChatJoinRefused, .privateChatSubjectChanged,
              .transferQueueUpdated, .userChanged, .userLeft,
              .userListReceived, .userAccessReceived:
             break

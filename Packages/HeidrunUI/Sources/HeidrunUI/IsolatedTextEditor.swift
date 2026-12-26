@@ -148,6 +148,14 @@ public struct IsolatedTextEditor: NSViewRepresentable {
         }
     }
 
+    /// A scroll view has no height of its own, so without this a container
+    /// that sizes to fit squeezes the editor to nothing.
+    public func sizeThatFits(_ proposal: ProposedViewSize, nsView: NSScrollView, context: Context) -> CGSize? {
+        let width = proposal.replacingUnspecifiedDimensions().width
+        let height = max(minHeight, min(proposal.height ?? minHeight, maxHeight ?? .infinity))
+        return CGSize(width: width, height: height)
+    }
+
     public static func dismantleNSView(_ nsView: NSScrollView, coordinator: Coordinator) {
         // Clear the shared manager only on real teardown — not on blur — so
         // it can't retain this torn-down view's text storage (which would

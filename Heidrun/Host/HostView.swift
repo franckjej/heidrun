@@ -33,7 +33,6 @@ struct HostView: View {
     private var handle: ConnectionHandle? { state?.currentHandle }
     private var errorPresenter: ErrorPresenter? { handle?.errorPresenter }
     private var userListVM: UserListViewModel? { handle?.userListVM }
-    private var chatVM: ChatViewModel? { handle?.chatVM }
     private var filesVM: FilesViewModel? { handle?.filesVM }
     private var messagesVM: MessagesViewModel? { handle?.messagesVM }
     private var newsPlainVM: PlainNewsViewModel? { handle?.newsPlainVM }
@@ -131,7 +130,7 @@ struct HostView: View {
                             userInfo: [NSLocalizedDescriptionKey: "Disconnected"]
                         )
                     }
-                    try await handle.messageFilter.send(body, to: user.socket)
+                    try await handle.messagesVM.send(body, to: user.socket)
                 },
                 onDismiss: { imRecipient = nil }
             )
@@ -242,6 +241,7 @@ struct HostView: View {
     /// authoritative from its own unread threads, so it's left alone.
     private func clearVisibleAttention() {
         messagesVM?.isVisible = isKeyWindow && selectedIdentifier == MessagesFeature.identifier
+        handle?.privateChats.isVisible = isKeyWindow && selectedIdentifier == ChatFeature.identifier
         guard isKeyWindow, let selected = selectedIdentifier, selected != MessagesFeature.identifier else { return }
         attention?.clear(selected)
         lastCounts = attention?.counts ?? [:]
@@ -337,8 +337,8 @@ struct HostView: View {
     private var featureContent: some View {
         // Hoisted VMs (chat/files/news/messages) survive feature
         // switches. Everything else uses `makeContentView(client:)`.
-        if selectedIdentifier == ChatFeature.identifier, let vm = chatVM {
-            ChatView(viewModel: vm)
+        if selectedIdentifier == ChatFeature.identifier, let handle {
+            ChatRoomsView(publicChat: handle.chatVM, rooms: handle.privateChats)
         } else if selectedIdentifier == FilesFeature.identifier, let vm = filesVM {
             FilesView(viewModel: vm, serverIdentifier: serverIdentifier)
         } else if selectedIdentifier == MessagesFeature.identifier, let vm = messagesVM {
@@ -367,14 +367,11 @@ struct HostView: View {
         if let vm = userListVM {
             UserListInspector(
                 viewModel: vm,
+                privateChats: handle?.privateChats,
                 bannerID: UInt16(clamping: defaultBannerID),
                 onSendMessage: { imRecipient = $0 },
                 onStartPrivateChat: { user in
-                    Task {
-                        // Fire-and-forget; the ChatID surfaces via
-                        // `privateChatJoined` for a future surface.
-                        _ = try? await vm.startPrivateChat(with: user.socket)
-                    }
+                    Task { await handle?.privateChats.startChat(with: user) }
                 },
                 onGetInfo: { infoRecipient = $0 },
                 onEditAccount: { user in
@@ -408,6 +405,7 @@ struct HostView: View {
                 ownSocket: handle?.messageFilter.ownSocket,
                 canDisconnect: handle?.permits(.disconnectUsers) ?? true,
                 canEditAccounts: handle?.permits(.modifyUser) ?? true,
+                canStartChat: handle?.permits(.initiatePrivateChat) ?? true,
                 fetchUserInfo: { user in try await vm.requestInfo(for: user.socket) }
             )
         } else {
