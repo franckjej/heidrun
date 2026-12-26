@@ -222,6 +222,12 @@ public final class ChatViewModel {
             case let .privateChatSubjectChanged(chat, newSubject)
                 where chat == chatScope || (chatScope == nil && chat.rawValue == 0):
                 subject = newSubject
+            case let .privateChatJoined(chat, user) where chat == chatScope:
+                nicknameCache[user.socket] = user.nickname
+                lines.append(Line(sender: nil, body: "\(user.nickname) entered", isSystem: true))
+            case let .privateChatLeft(chat, socket) where chat == chatScope:
+                let name = nicknameCache[socket] ?? "Someone"
+                lines.append(Line(sender: nil, body: "\(name) left", isSystem: true))
             case let .userChanged(user):
                 handleUserChanged(user)
             case let .userLeft(socket):
