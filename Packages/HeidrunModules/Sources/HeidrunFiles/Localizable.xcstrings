@@ -921,6 +921,22 @@
         }
       }
     },
+    "Retrying (%lld of %lld)…" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Neuer Versuch (%lld von %lld) …"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "再試行中（%lld / %lld 回目）…"
+          }
+        }
+      }
+    },
     "Save" : {
       "localizations" : {
         "de" : {

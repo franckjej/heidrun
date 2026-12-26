@@ -170,6 +170,11 @@ struct TransferTile: View {
 
     private var statusLabel: String {
         switch state.status {
+        case .running where state.isWaitingToRetry:
+            return String(
+                localized: "Retrying (\(state.retryAttempt) of \(FilesViewModel.maxDownloadRetries))…",
+                bundle: .module
+            )
         case .running:
             return state.direction == .download ? "Downloading" : "Uploading"
         case .completed:

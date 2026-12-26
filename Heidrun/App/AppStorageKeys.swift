@@ -109,6 +109,9 @@ enum AppStorageKeys {
     /// doesn't have to import the app target.
     static let contentSize = "Heidrun.contentSize"
 
+    /// Resume dropped downloads automatically. Opt-in: default off.
+    static let retryFailedDownloads = "Heidrun.retryFailedDownloads"
+
     /// `SettingsPane` raw value the Settings window reopens on.
     static let settingsSelectedPane = "Heidrun.settingsSelectedPane"
 }

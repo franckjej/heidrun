@@ -6,6 +6,7 @@ import SwiftUI
 struct GeneralSettingsPane: View {
     @AppStorage(AppStorageKeys.reopenConnectionsOnLaunch) private var reopenConnectionsOnLaunch: Bool = true
     @AppStorage(AppStorageKeys.rememberRecents) private var rememberRecents: Bool = true
+    @AppStorage(AppStorageKeys.retryFailedDownloads) private var retryFailedDownloads: Bool = false
     @AppStorage(AppStorageKeys.confirmBeforeDisconnect) private var confirmBeforeDisconnect: Bool = true
     @AppStorage(AppStorageKeys.quitAutoConfirmSeconds)
     private var quitAutoConfirmSeconds: Int = DisconnectConfirmation.defaultQuitAutoConfirmSeconds
@@ -61,6 +62,13 @@ struct GeneralSettingsPane: View {
                 }
             } label: {
                 SettingsRowLabel("Download folder", symbol: "folder")
+            }
+            Toggle(isOn: $retryFailedDownloads) {
+                SettingsRowLabel(
+                    "Retry failed downloads",
+                    caption: "Resumes a dropped file up to three times. Folders aren't retried.",
+                    symbol: "arrow.clockwise.circle"
+                )
             }
         }
     }

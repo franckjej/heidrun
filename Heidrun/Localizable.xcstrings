@@ -3879,6 +3879,22 @@
         }
       }
     },
+    "Resumes a dropped file up to three times. Folders aren't retried." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Setzt eine abgebrochene Datei bis zu dreimal fort. Gilt nicht für Ordner."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "中断したファイルを最大 3 回まで再開します。フォルダは対象外です。"
+          }
+        }
+      }
+    },
     "Retry" : {
       "localizations" : {
         "de" : {
@@ -3897,6 +3913,38 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "再試行"
+          }
+        }
+      }
+    },
+    "Retry failed downloads" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fehlgeschlagene Downloads wiederholen"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "失敗したダウンロードを再試行"
+          }
+        }
+      }
+    },
+    "Retrying (%lld of %lld)…" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Neuer Versuch (%lld von %lld) …"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "再試行中（%lld / %lld 回目）…"
           }
         }
       }

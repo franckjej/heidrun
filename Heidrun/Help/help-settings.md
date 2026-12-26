@@ -7,6 +7,7 @@ Open Settings with **Heidrun → Settings…** (⌘,). Pick a pane in the sideba
 - **Reopen previous connections on launch** opens the servers you were connected to when you quit, one window each.
 - **Remember recent servers** fills File → Recent Servers. Turning it off offers to clear the list.
 - **Download folder** is where downloads land. Unfinished files carry the `.heidrunpart` extension; double-click one to resume it.
+- **Retry failed downloads** (off by default) resumes a dropped file up to three times, five seconds apart. Folder downloads aren't retried, and neither are downloads the server refuses.
 - **Warn before closing a connected window or quitting** asks before you lose a connection. An unanswered quit prompt quits by itself after the time you choose, and you can skip it when logging out, restarting or shutting down.
 
 ## Identity

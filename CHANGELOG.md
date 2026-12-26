@@ -5,6 +5,9 @@ project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+- **Retry failed downloads** (Settings → General, off by default): resumes a dropped file up to three times.
+
 ### Changed
 - **New Settings window:** resizable, with a sidebar and eight panes instead of nine tabs. All settings keep their values.
 
