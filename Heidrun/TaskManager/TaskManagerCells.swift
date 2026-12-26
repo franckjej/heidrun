@@ -153,6 +153,12 @@ struct TransferStatusCell: View {
     var body: some View {
         let state = cellLiveState(row)
         switch state.status {
+        case .running where state.isWaitingToRetry:
+            statusPill(
+                "Retrying (\(state.retryAttempt) of \(FilesViewModel.maxDownloadRetries))…",
+                systemImage: "arrow.clockwise",
+                tint: .orange
+            )
         case .running:
             statusPill(
                 "Running",

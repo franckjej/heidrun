@@ -5,6 +5,10 @@ project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+- **Retry failed downloads** (Settings → General, off by default): resumes a dropped file up to three times.
+- **Keep-alive pings** can be turned off (Settings → Connection; heidrun-protocol 1.2.0).
+
 ### Changed
 - **New Settings window:** resizable, with a sidebar and eight panes instead of nine tabs. All settings keep their values.
 

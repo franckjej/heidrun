@@ -179,6 +179,11 @@ public final class FilesViewModel {
     let downloadFolderURL: @Sendable () -> URL
     let onTransferFinished: (@MainActor @Sendable (TransferState) -> Void)?
     let metadataSeed: @Sendable () -> PartialDownloadMetadata.SeedFields?
+    /// The user's "Retry failed downloads" setting, read at each failure.
+    let retriesFailedDownloads: @Sendable () -> Bool
+    let retrySleep: @Sendable (Duration) async throws -> Void
+    /// Set once the server connection is gone.
+    var downloadRetriesStopped = false
     let present: @MainActor (Error) -> Void
 
     /// Tests verify callers actually wired a seed instead of letting it
@@ -216,6 +221,8 @@ public final class FilesViewModel {
         downloadFolderURL: @escaping @Sendable () -> URL = FilesViewModel.defaultDownloadFolder,
         onTransferFinished: (@MainActor @Sendable (TransferState) -> Void)? = nil,
         metadataSeed: @escaping @Sendable () -> PartialDownloadMetadata.SeedFields? = { nil },
+        retriesFailedDownloads: @escaping @Sendable () -> Bool = { false },
+        retrySleep: @escaping @Sendable (Duration) async throws -> Void = { try await Task.sleep(for: $0) },
         present: @escaping @MainActor (Error) -> Void = { _ in }
     ) {
         self.listFiles            = listFiles
@@ -239,6 +246,8 @@ public final class FilesViewModel {
         self.downloadFolderURL    = downloadFolderURL
         self.onTransferFinished   = onTransferFinished
         self.metadataSeed         = metadataSeed
+        self.retriesFailedDownloads = retriesFailedDownloads
+        self.retrySleep           = retrySleep
         self.present              = present
     }
 
@@ -247,6 +256,7 @@ public final class FilesViewModel {
         downloadFolderURL: @escaping @Sendable () -> URL = FilesViewModel.defaultDownloadFolder,
         onTransferFinished: (@MainActor @Sendable (TransferState) -> Void)? = nil,
         metadataSeed: @escaping @Sendable () -> PartialDownloadMetadata.SeedFields? = { nil },
+        retriesFailedDownloads: @escaping @Sendable () -> Bool = { false },
         present: @escaping @MainActor (Error) -> Void = { _ in }
     ) {
         self.init(
@@ -321,6 +331,7 @@ public final class FilesViewModel {
             downloadFolderURL: downloadFolderURL,
             onTransferFinished: onTransferFinished,
             metadataSeed: metadataSeed,
+            retriesFailedDownloads: retriesFailedDownloads,
             present: present
         )
     }

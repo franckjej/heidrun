@@ -164,6 +164,9 @@ final class ConnectionHandle: Identifiable {
                 }
             },
             metadataSeed: ConnectionHandle.metadataSeed(for: settings),
+            retriesFailedDownloads: {
+                AppDataEnvironment.defaults.bool(forKey: AppStorageKeys.retryFailedDownloads)
+            },
             present: { [presenter] error in presenter.present(error) }
         )
         self.messagesVM = MessagesViewModel(client: client, userList: userListVM)
@@ -290,6 +293,7 @@ final class ConnectionHandle: Identifiable {
 
     func cancel() {
         attention.clearAll()
+        filesVM.stopDownloadRetries()
         chatVM.cancel()
         messagesVM.cancel()
         newsPlainVM.cancel()

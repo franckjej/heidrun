@@ -3,6 +3,7 @@ import SwiftUI
 
 struct ConnectionSettingsPane: View {
     @AppStorage(AppStorageKeys.defaultPort) private var defaultPort: Int = 5500
+    @AppStorage(AppStorageKeys.sendKeepalive) private var sendKeepalive: Bool = true
     @AppStorage(AppStorageKeys.autoReconnectEnabled) private var autoReconnectEnabled: Bool = false
     @AppStorage(AppStorageKeys.autoReconnectMaxAttempts) private var autoReconnectMaxAttempts: Int = 3
     @AppStorage(AppStorageKeys.autoReconnectDelaySeconds) private var autoReconnectDelaySeconds: Int = 5
@@ -24,6 +25,14 @@ struct ConnectionSettingsPane: View {
                     }
                 } label: {
                     SettingsRowLabel("Default port", symbol: "number", tint: .network)
+                }
+                Toggle(isOn: $sendKeepalive) {
+                    SettingsRowLabel(
+                        "Send keep-alive pings",
+                        caption: "Some servers drop quiet clients without them. Applies to new connections.",
+                        symbol: "waveform.path.ecg",
+                        tint: .network
+                    )
                 }
             }
             autoReconnectSection
