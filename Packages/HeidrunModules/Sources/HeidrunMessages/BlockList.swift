@@ -39,9 +39,13 @@ public final class BlockList {
         return nicknamesByServer[serverKey]?.contains { Self.normalized($0) == wanted } ?? false
     }
 
+    static func remembers(_ nickname: String) -> Bool {
+        !commonNicknames.contains(normalized(nickname))
+    }
+
     /// Returns `false` for common nicknames, which are never saved.
     public func add(_ nickname: String, on serverKey: String) -> Bool {
-        guard !Self.commonNicknames.contains(Self.normalized(nickname)) else { return false }
+        guard Self.remembers(nickname) else { return false }
         if !contains(nickname, on: serverKey) {
             let trimmed = nickname.trimmingCharacters(in: .whitespacesAndNewlines)
             nicknamesByServer[serverKey, default: []].append(trimmed)

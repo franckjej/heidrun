@@ -115,6 +115,28 @@ struct MessageBlockingTests {
         }
     }
 
+    @Test("Messages can block a correspondent, also after they left")
+    func blockFromMessages() async throws {
+        try await withConnection { handle, client, _, defaults in
+            let messages = handle.messagesVM
+            client.emit(.messageReceived(from: 7, message: "before"))
+            await waitFor { messages.unreadMessageCount == 1 }
+            #expect(messages.isBlocked(socket: 7) == false)
+            messages.setBlocked(true, socket: 7)
+            #expect(messages.isBlocked(socket: 7) == true)
+            #expect(messages.unreadMessageCount == 0)
+            #expect(handle.messageFilter.blockedSockets == [7])
+            messages.setBlocked(false, socket: 7)
+            #expect(messages.isBlocked(socket: 7) == false)
+
+            client.emit(.userLeft(socket: 7))
+            await waitFor { !messages.isOnline(socket: 7) }
+            messages.setBlocked(true, socket: 7)
+            #expect(messages.isBlocked(socket: 7) == true)
+            #expect(BlockList(defaults: defaults).entries.map(\.nickname) == ["Pest"])
+        }
+    }
+
     @Test("the stored settings become the filter's switches")
     func readsSwitches() throws {
         let suiteName = "MessageBlockingTests.\(UUID().uuidString)"

@@ -64,12 +64,14 @@ public struct MessagesView: View {
                             emoji: viewModel.emoji(for: thread.id),
                             isOnline: viewModel.isOnline(socket: thread.id),
                             hasUnread: thread.hasUnread,
+                            isBlocked: viewModel.isBlocked(socket: thread.id),
                             lastMessagePreview: thread.messages.last?.text
                         )
                     },
                     selectedID: viewModel.activeThreadID,
                     onSelect: { socket in viewModel.openThread(with: socket) },
                     onDelete: { socket in viewModel.deleteConversation(socket: socket) },
+                    onSetBlocked: { isBlocked, socket in viewModel.setBlocked(isBlocked, socket: socket) },
                     transcriptText: { socket in viewModel.transcript(for: socket) },
                     transcriptTitle: { socket in
                         viewModel.nickname(for: socket) ?? "Conversation"
@@ -155,6 +157,8 @@ public struct MessagesView: View {
                 iconID: viewModel.icon(for: id),
                 emoji: viewModel.emoji(for: id),
                 isOnline: viewModel.isOnline(socket: id),
+                isBlocked: viewModel.isBlocked(socket: id),
+                onSetBlocked: { viewModel.setBlocked($0, socket: id) },
                 draft: $viewModel.draft,
                 onSend: {
                     Task {
@@ -190,6 +194,9 @@ private struct ThreadDetail: View {
     let iconID: UInt16?
     let emoji: String?
     let isOnline: Bool
+    /// `nil` when this person can't be blocked.
+    let isBlocked: Bool?
+    let onSetBlocked: (Bool) -> Void
     @Binding var draft: String
     let onSend: () -> Void
 
@@ -199,6 +206,9 @@ private struct ThreadDetail: View {
             Divider()
             messages
             Divider()
+            if isBlocked == true {
+                blockedNote
+            }
             inputRow
                 .padding(.top, .xsmall)
         }
@@ -222,6 +232,16 @@ private struct ThreadDetail: View {
                     .heidrunCaption()
                     .foregroundStyle(isOnline ? .secondary : .tertiary)
                 Spacer()
+                if let isBlocked {
+                    ActionButton(
+                        title: isBlocked ? "Unblock" : "Block",
+                        systemImage: isBlocked ? "hand.raised.slash" : "hand.raised",
+                        isEnabled: true,
+                        size: .small,
+                        fontWeight: .light,
+                        bundle: .module
+                    ) { onSetBlocked(!isBlocked) }
+                }
             }
             .font(.subheadline)
             .padding(.horizontal, .xsmall)
@@ -230,6 +250,19 @@ private struct ThreadDetail: View {
         .background(.background)
         .padding(.horizontal, .xsmall)
         .padding(.vertical, .xxxsmall)
+    }
+
+    private var blockedNote: some View {
+        Label {
+            Text("You've blocked this person. You won't see their replies.", bundle: .module)
+        } icon: {
+            Image(systemName: "hand.raised")
+        }
+        .heidrunCaption()
+        .foregroundStyle(.secondary)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(.horizontal, .xsmall)
+        .padding(.top, .xsmall)
     }
 
     private var messages: some View {
