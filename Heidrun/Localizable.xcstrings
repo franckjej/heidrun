@@ -304,22 +304,6 @@
         }
       }
     },
-    "Adds a Window → Protocol Console item that shows every Hotline transaction sent to and received from any open connection. Unknown transaction IDs are flagged red — useful for spotting non-standard server dialects. New connections opened after this toggle is changed pick up the new state." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Fügt unter „Fenster“ → „Protokollkonsole“ einen Eintrag hinzu, der jede an eine offene Verbindung gesendete und von ihr empfangene Hotline-Transaktion anzeigt. Unbekannte Transaktions-IDs werden rot markiert – nützlich, um nicht standardkonforme Server-Dialekte zu erkennen. Verbindungen, die nach dem Ändern dieser Option geöffnet werden, übernehmen den neuen Zustand."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "「ウインドウ」→「プロトコルコンソール」の項目を追加し、開いている接続との間で送受信されるすべての Hotline トランザクションを表示します。不明なトランザクション ID は赤で表示され、非標準のサーバ方言を見つけるのに役立ちます。この設定を変更した後に開いた接続から、新しい状態が適用されます。"
-          }
-        }
-      }
-    },
     "Adds a system line in public chat when someone connects or disconnects." : {
       "localizations" : {
         "de" : {
@@ -338,28 +322,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "誰かが接続または切断したときに、公開チャットにシステム行を追加します。"
-          }
-        }
-      }
-    },
-    "Affects the user list, file list, chat transcript, and other written content. Settings windows themselves stay at the macOS default." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Betrifft die Benutzerliste, Dateiliste, das Chat-Transkript und andere geschriebene Inhalte. Einstellungsfenster selbst bleiben auf der macOS-Standardgröße."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Affects the user list, file list, chat transcript, and other written content. Settings windows themselves stay at the macOS default."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ユーザリスト・ファイルリスト・チャット記録などの文字コンテンツに影響します。設定ウインドウ自体は macOS の標準サイズのままです。"
           }
         }
       }
@@ -408,6 +370,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "常に再接続"
+          }
+        }
+      }
+    },
+    "An unanswered quit prompt can't hold up a restart or update." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "So hält eine unbeantwortete Rückfrage keinen Neustart und kein Update auf."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "終了の確認に応答がなくても、再起動やアップデートを妨げません。"
           }
         }
       }
@@ -472,18 +450,18 @@
         }
       }
     },
-    "Asks for confirmation whenever closing a window or quitting Heidrun would disconnect you from a server." : {
+    "Asked once per server each time Heidrun runs." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Fragt nach einer Bestätigung, wenn durch das Schließen eines Fensters oder das Beenden von Heidrun die Verbindung zu einem Server getrennt würde."
+            "value" : "Wird pro Server einmal je Programmstart abgefragt."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ウインドウを閉じる、または Heidrun を終了することでサーバから切断される場合に確認します。"
+            "value" : "Heidrun を起動するたびに、サーバごとに 1 回確認します。"
           }
         }
       }
@@ -618,6 +596,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "大きい文字、行間にゆとり"
+          }
+        }
+      }
+    },
+    "Blocked by macOS" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Von macOS blockiert"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS によりブロックされています"
           }
         }
       }
@@ -898,6 +892,22 @@
         }
       }
     },
+    "Chat & News" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chat & News"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "チャットとニュース"
+          }
+        }
+      }
+    },
     "Chat message" : {
       "localizations" : {
         "de" : {
@@ -910,6 +920,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "チャットメッセージ"
+          }
+        }
+      }
+    },
+    "Choose" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Auswählen"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "選択"
           }
         }
       }
@@ -948,6 +974,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "左側のトピックを選択するとヘルプページが表示されます。"
+          }
+        }
+      }
+    },
+    "Choose…" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Auswählen …"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "選択…"
           }
         }
       }
@@ -1088,6 +1130,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "ほかを閉じる"
+          }
+        }
+      }
+    },
+    "Closing and quitting" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schließen und Beenden"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "閉じるときと終了時"
           }
         }
       }
@@ -1480,60 +1538,6 @@
         }
       }
     },
-    "Cues for chat lines, private messages, news posts, and login/logout." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Töne für Chat-Zeilen, private Nachrichten, News-Beiträge und An- und Abmeldungen."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cues for chat lines, private messages, news posts, and login/logout."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "チャット、プライベートメッセージ、ニュース投稿、ログイン・ログアウトの効果音。"
-          }
-        }
-      }
-    },
-    "Cues for connect, disconnect, private messages, invites, transfers, and news." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Töne für Verbinden, Trennen, private Nachrichten, Einladungen, Übertragungen und News."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "接続、切断、プライベートメッセージ、招待、転送、ニュースの効果音。"
-          }
-        }
-      }
-    },
-    "Default identity" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Standardidentität"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "デフォルトのアイデンティティ"
-          }
-        }
-      }
-    },
     "Default news view" : {
       "localizations" : {
         "de" : {
@@ -1900,22 +1904,6 @@
         }
       }
     },
-    "Each server's saved password is unlocked with Touch ID once per app launch — auto-reconnect cycles re-use the unlocked value." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Das gespeicherte Passwort jedes Servers wird einmal pro App-Start mit Touch ID entsperrt. Automatische Wiederverbindungen nutzen das bereits entsperrte Passwort."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "各サーバの保存済みパスワードは、アプリの起動ごとに一度 Touch ID でロック解除されます。自動再接続では、解除済みのパスワードを再利用します。"
-          }
-        }
-      }
-    },
     "Edit Connection" : {
       "localizations" : {
         "de" : {
@@ -2178,18 +2166,18 @@
         }
       }
     },
-    "Fetches both when you first open News on a server that has threaded news. Progress shows in the Task Manager." : {
+    "Fetches both when you first open News on a server that has threaded news." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lädt beides beim ersten Öffnen von News auf einem Server mit Threads. Der Fortschritt erscheint im Task-Manager."
+            "value" : "Lädt beides beim ersten Öffnen von News auf einem Server mit Threads."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "スレッド形式のニュースがあるサーバで初めてニュースを開いたときに、両方をダウンロードします。進行状況はタスクマネージャに表示されます。"
+            "value" : "スレッド形式のニュースがあるサーバで初めてニュースを開いたときに、両方をダウンロードします。"
           }
         }
       }
@@ -2212,22 +2200,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "ファイル"
-          }
-        }
-      }
-    },
-    "Files downloaded from Hotline servers land here." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Von Hotline-Servern geladene Dateien landen hier."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Hotline サーバからダウンロードしたファイルはここに保存されます。"
           }
         }
       }
@@ -2308,22 +2280,6 @@
         }
       }
     },
-    "Folder" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ordner"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "フォルダ"
-          }
-        }
-      }
-    },
     "Food & Drink" : {
       "localizations" : {
         "de" : {
@@ -2378,6 +2334,22 @@
         }
       }
     },
+    "General" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Allgemein"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "一般"
+          }
+        }
+      }
+    },
     "Heidrun Help" : {
       "localizations" : {
         "de" : {
@@ -2394,6 +2366,22 @@
         }
       }
     },
+    "Heidrun stays silent until you allow notifications in System Settings." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Heidrun bleibt stumm, bis Sie Mitteilungen in den Systemeinstellungen erlauben."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "システム設定で通知を許可するまで、Heidrun は通知しません。"
+          }
+        }
+      }
+    },
     "Host" : {
       "localizations" : {
         "de" : {
@@ -2406,6 +2394,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "ホスト"
+          }
+        }
+      }
+    },
+    "How you appear on servers without their own bookmark settings." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "So erscheinen Sie auf Servern, deren Lesezeichen nichts anderes festlegt."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ブックマークで個別に設定していないサーバでの表示。"
           }
         }
       }
@@ -2480,22 +2484,6 @@
         }
       }
     },
-    "If the quit prompt goes unanswered, Heidrun quits after this delay so it can't hold up a restart or update." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bleibt die Rückfrage beim Beenden unbeantwortet, beendet sich Heidrun nach dieser Zeit – so hält sie keinen Neustart und kein Update auf."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "終了の確認に応答がない場合、この時間が経過すると Heidrun は終了します。再起動やアップデートを妨げることはありません。"
-          }
-        }
-      }
-    },
     "Import bookmarks" : {
       "localizations" : {
         "de" : {
@@ -2544,22 +2532,6 @@
         }
       }
     },
-    "Input history" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Eingabeverlauf"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "入力履歴"
-          }
-        }
-      }
-    },
     "Keep" : {
       "localizations" : {
         "de" : {
@@ -2578,6 +2550,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "保持"
+          }
+        }
+      }
+    },
+    "Kicks and failed logins are never retried." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nach einem Rauswurf oder fehlgeschlagenen Login wird nie erneut verbunden."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "キックされた場合やログインに失敗した場合は再接続しません。"
           }
         }
       }
@@ -2961,22 +2949,6 @@
         }
       }
     },
-    "Notifications are blocked in System Settings. Heidrun will stay silent until you allow them." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mitteilungen sind in den Systemeinstellungen blockiert. Heidrun bleibt stumm, bis Sie sie erlauben."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "通知はシステム設定でブロックされています。許可するまで Heidrun は通知しません。"
-          }
-        }
-      }
-    },
     "Notify me about" : {
       "localizations" : {
         "de" : {
@@ -3031,18 +3003,18 @@
         }
       }
     },
-    "Only retries when the connection drops mid-session. Server kicks and login failures are never retried." : {
+    "Only you see it. It isn't sent to servers." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Versucht es nur erneut, wenn die Verbindung mitten in der Sitzung abbricht. Server-Kicks und fehlgeschlagene Anmeldungen werden nie wiederholt."
+            "value" : "Nur für Sie sichtbar. Es wird nicht an Server gesendet."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "セッション中に接続が切れた場合のみ再試行します。サーバからのキックやログイン失敗は再試行されません。"
+            "value" : "自分にだけ表示されます。サーバには送信されません。"
           }
         }
       }
@@ -3247,22 +3219,6 @@
         }
       }
     },
-    "Playback" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Wiedergabe"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "再生"
-          }
-        }
-      }
-    },
     "Port" : {
       "localizations" : {
         "de" : {
@@ -3285,18 +3241,18 @@
         }
       }
     },
-    "Press ↑ in the chat input to recall earlier messages, plus a recent-messages menu by the Send button. Kept in memory only and cleared when you disconnect." : {
+    "Press ↑ in the chat input to recall them. Cleared when you disconnect." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Drücke ↑ im Chat-Eingabefeld, um frühere Nachrichten abzurufen – plus ein Menü mit letzten Nachrichten neben der Senden-Schaltfläche. Wird nur im Speicher gehalten und beim Trennen gelöscht."
+            "value" : "Mit ↑ im Chat-Eingabefeld abrufen. Wird beim Trennen gelöscht."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "チャット入力欄で↑を押すと以前のメッセージを呼び出せます。送信ボタンの横には最近のメッセージのメニューもあります。メモリ内にのみ保持され、切断時に消去されます。"
+            "value" : "チャットの入力欄で ↑ を押すと呼び出せます。切断すると消去されます。"
           }
         }
       }
@@ -3735,28 +3691,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "リストから削除"
-          }
-        }
-      }
-    },
-    "Renders the time of day in italics right before the message body." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Zeigt die Uhrzeit kursiv direkt vor dem Nachrichtentext an."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Renders the time of day in italics right before the message body."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "時刻をメッセージ本文の直前に斜体で表示します。"
           }
         }
       }
@@ -4209,6 +4143,22 @@
         }
       }
     },
+    "Server defaults, reconnecting, and saved passwords." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Server-Standardwerte, erneutes Verbinden und gespeicherte Passwörter."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "サーバのデフォルト、再接続、保存済みパスワード。"
+          }
+        }
+      }
+    },
     "Servername" : {
       "localizations" : {
         "de" : {
@@ -4241,18 +4191,34 @@
         }
       }
     },
-    "Servers you were connected to at quit are reopened the next time Heidrun starts — one window per server." : {
+    "Servers you were connected to when you quit open again, one window each." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Server, mit denen Sie beim Beenden verbunden waren, werden beim nächsten Start von Heidrun wieder geöffnet – ein Fenster pro Server."
+            "value" : "Server, mit denen Sie beim Beenden verbunden waren, werden wieder geöffnet, jeder in einem eigenen Fenster."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "終了時に接続していたサーバは、次回 Heidrun の起動時に、サーバごとに 1 つのウインドウで再度開かれます。"
+            "value" : "終了時に接続していたサーバを、それぞれ別のウインドウで開きます。"
+          }
+        }
+      }
+    },
+    "Settings…" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Einstellungen …"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "設定…"
           }
         }
       }
@@ -4383,6 +4349,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dock アイコンに未読数を表示"
+          }
+        }
+      }
+    },
+    "Shown instead of the icon on servers that support it." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ersetzt das Symbol auf Servern, die das unterstützen."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "対応するサーバでは、アイコンの代わりに表示されます。"
           }
         }
       }
@@ -4551,6 +4533,38 @@
         }
       }
     },
+    "Startup" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Start"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "起動"
+          }
+        }
+      }
+    },
+    "Startup, downloads, and what happens when you close or quit." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Start, Downloads und das Verhalten beim Schließen und Beenden."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "起動、ダウンロード、閉じるときと終了時の動作。"
+          }
+        }
+      }
+    },
     "Status" : {
       "localizations" : {
         "de" : {
@@ -4677,6 +4691,22 @@
         }
       }
     },
+    "Text size and row spacing of lists, chat and news." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Textgröße und Zeilenabstand in Listen, Chat und News."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "リスト、チャット、ニュースの文字サイズと行間。"
+          }
+        }
+      }
+    },
     "The default macOS size" : {
       "localizations" : {
         "de" : {
@@ -4721,18 +4751,18 @@
         }
       }
     },
-    "This Mac doesn't expose Touch ID or a paired Apple Watch. Saved passwords stay accessible via the regular keychain." : {
+    "This Mac has no Touch ID or paired Apple Watch." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dieser Mac bietet weder Touch ID noch eine gekoppelte Apple Watch. Gespeicherte Passwörter bleiben über den normalen Schlüsselbund zugänglich."
+            "value" : "Dieser Mac hat weder Touch ID noch eine gekoppelte Apple Watch."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "この Mac は Touch ID やペアリングされた Apple Watch を備えていません。保存済みパスワードは通常のキーチェーンからアクセスできます。"
+            "value" : "この Mac には Touch ID も、ペアリングされた Apple Watch もありません。"
           }
         }
       }
@@ -4785,34 +4815,18 @@
         }
       }
     },
-    "Threaded servers" : {
+    "Tools for looking at the Hotline protocol." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Server mit Threads"
+            "value" : "Werkzeuge zum Untersuchen des Hotline-Protokolls."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "スレッド形式に対応したサーバ"
-          }
-        }
-      }
-    },
-    "Timestamps" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Zeitstempel"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "タイムスタンプ"
+            "value" : "Hotline プロトコルを調べるためのツール。"
           }
         }
       }
@@ -5097,6 +5111,70 @@
         }
       }
     },
+    "What Heidrun tells you about, and how it gets your attention." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Worüber Heidrun Sie informiert und wie es auf sich aufmerksam macht."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Heidrun が通知する内容と、その知らせ方。"
+          }
+        }
+      }
+    },
+    "What chat shows, and how News opens." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Was der Chat anzeigt und womit News öffnet."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "チャットの表示内容と、ニュースの開き方。"
+          }
+        }
+      }
+    },
+    "Which events play a sound." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Welche Ereignisse einen Ton abspielen."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "サウンドを再生するイベント。"
+          }
+        }
+      }
+    },
+    "Window → Protocol Console lists every Hotline transaction and marks unknown ones red. Applies to new connections." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "„Fenster“ → „Protokollkonsole“ listet jede Hotline-Transaktion auf und markiert unbekannte rot. Gilt für neue Verbindungen."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "「ウインドウ」→「プロトコルコンソール」に Hotline のトランザクションをすべて表示し、不明なものを赤で示します。新しい接続に適用されます。"
+          }
+        }
+      }
+    },
     "You're connected to %lld server(s). Quitting will disconnect from all of them." : {
       "localizations" : {
         "de" : {
@@ -5221,22 +5299,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "•"
-          }
-        }
-      }
-    },
-    "…" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "…"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "…"
           }
         }
       }
