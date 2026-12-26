@@ -681,7 +681,7 @@ func makeViewModel(
     fetchFileInfo: @escaping @Sendable (RemotePath, String) async throws -> RemoteFileInfo = { _, name in
         RemoteFileInfo(file: RemoteFile(name: name))
     },
-    beginDownload: @escaping @Sendable (RemotePath, String, UInt32) async throws -> TransferHandle = { _, _, _ in TransferHandle(transferID: 0, totalSize: 0) },
+    beginDownload: @escaping @Sendable (RemotePath, String, UInt64) async throws -> TransferHandle = { _, _, _ in TransferHandle(transferID: 0, totalSize: 0) },
     beginUpload: @escaping @Sendable (RemotePath, String, UInt64, Bool) async throws -> TransferHandle = { _, _, _, _ in TransferHandle(transferID: 0, totalSize: 0) },
     cancelTransfer: @escaping @Sendable (TransferHandle) async throws -> Void = { _ in },
     downloadBytes: @escaping @Sendable (TransferHandle) -> AsyncThrowingStream<Data, Error> = { _ in
@@ -724,8 +724,8 @@ func makeViewModel(
 }
 
 private actor OffsetProbe {
-    private(set) var offsets: [UInt32] = []
-    func record(_ value: UInt32) { offsets.append(value) }
+    private(set) var offsets: [UInt64] = []
+    func record(_ value: UInt64) { offsets.append(value) }
 }
 
 private actor UploadCaptureProbe {

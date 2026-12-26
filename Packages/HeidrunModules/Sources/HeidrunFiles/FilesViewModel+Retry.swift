@@ -12,8 +12,7 @@ extension FilesViewModel {
         let underlying: any Error
     }
 
-    /// Only a dropped connection qualifies. Partials over 4 GiB don't: the
-    /// resume request carries a 32-bit offset.
+    /// Only a dropped connection qualifies.
     nonisolated static func isRetryable(
         _ error: any Error,
         attempt: Int,
@@ -21,8 +20,7 @@ extension FilesViewModel {
         expectedSize: UInt64
     ) -> Bool {
         guard attempt < maxDownloadRetries,
-              partialSize < expectedSize,
-              partialSize <= UInt64(UInt32.max) else { return false }
+              partialSize < expectedSize else { return false }
         if error is NWError { return true }
         switch error as? HotlineError {
         case .notConnected?, .timedOut?:
