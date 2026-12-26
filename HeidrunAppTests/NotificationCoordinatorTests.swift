@@ -14,7 +14,7 @@ struct NotificationCoordinatorTests {
         let service = RecordingNotificationPoster()
         let host = HostIdentity(id: "host-route", displayName: "TastyBytes")
         let coordinator = NotificationCoordinator(
-            client: client,
+            events: client.events,
             host: host,
             userList: UserListViewModel(client: client),
             service: service
@@ -40,7 +40,7 @@ struct NotificationCoordinatorTests {
         let client = FakeRoutingClient()
         let service = RecordingNotificationPoster()
         let coordinator = NotificationCoordinator(
-            client: client,
+            events: client.events,
             host: HostIdentity(id: "host-other", displayName: "Other"),
             userList: UserListViewModel(client: client),
             service: service

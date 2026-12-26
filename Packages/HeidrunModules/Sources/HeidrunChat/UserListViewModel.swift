@@ -4,7 +4,7 @@ import HeidrunCore
 
 /// Live user-roster view model owned by the host window. Subscribes to the
 /// client's event stream, applies user-list deltas, and exposes a couple of
-/// row-action wrappers (`sendIM`, `requestInfo`).
+/// row-action wrappers (`requestInfo`, `disconnect`).
 @Observable
 @MainActor
 public final class UserListViewModel {
@@ -59,10 +59,6 @@ public final class UserListViewModel {
     public func cancel() {
         eventTask?.cancel()
         eventTask = nil
-    }
-
-    public func sendIM(to socket: UInt16, body: String) async throws {
-        try await client.sendPrivateMessage(body, to: socket)
     }
 
     public func requestInfo(for socket: UInt16) async throws -> UserInfo {

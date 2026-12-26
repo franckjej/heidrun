@@ -184,16 +184,6 @@ struct UserListViewModelTests {
         #expect(vm.users.map(\.socket).sorted() == [1, 2])
     }
 
-    @Test("sendIM forwards to client.sendPrivateMessage")
-    func sendIMForwardsToClient() async throws {
-        let client = FakeUserListClient()
-        let vm = UserListViewModel(client: client)
-        try await vm.sendIM(to: 42, body: "hello")
-        #expect(client.sentMessages.count == 1)
-        #expect(client.sentMessages.first?.socket == 42)
-        #expect(client.sentMessages.first?.message == "hello")
-    }
-
     @Test("requestInfo returns the UserInfo from client.fetchUserInfo")
     func requestInfoReturnsFromClient() async throws {
         let client = FakeUserListClient()

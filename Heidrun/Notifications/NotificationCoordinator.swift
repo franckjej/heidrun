@@ -11,29 +11,28 @@ import HeidrunUI
 /// `FilesViewModel.onTransferFinished`.
 @MainActor
 final class NotificationCoordinator {
-    private let client: any HotlineClient
+    private let events: AsyncStream<HotlineEvent>
     private let host: HostIdentity
     private let userListVM: UserListViewModel
     private let service: any NotificationPosting
     private var listenTask: Task<Void, Never>?
 
     init(
-        client: any HotlineClient,
+        events: AsyncStream<HotlineEvent>,
         host: HostIdentity,
         userList: UserListViewModel,
         service: any NotificationPosting = NotificationCenterService.shared
     ) {
-        self.client = client
+        self.events = events
         self.host = host
         self.userListVM = userList
         self.service = service
     }
 
     func start() async {
-        listenTask?.cancel()
-        let stream = client.events
-        listenTask = Task { [weak self] in
-            for await event in stream {
+        guard listenTask == nil else { return }
+        listenTask = Task { [weak self, events] in
+            for await event in events {
                 if Task.isCancelled { break }
                 await self?.handle(event)
             }

@@ -124,14 +124,14 @@ struct HostView: View {
             IMSendSheet(
                 recipient: user,
                 onSend: { body in
-                    guard let vm = userListVM else {
+                    guard let handle else {
                         throw NSError(
                             domain: "Heidrun.HostView",
                             code: -1,
                             userInfo: [NSLocalizedDescriptionKey: "Disconnected"]
                         )
                     }
-                    try await vm.sendIM(to: user.socket, body: body)
+                    try await handle.messageFilter.send(body, to: user.socket)
                 },
                 onDismiss: { imRecipient = nil }
             )

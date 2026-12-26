@@ -203,8 +203,13 @@ public final class MessagesViewModel {
 
     /// Mark the active thread as read.
     public func markActiveThreadRead() {
-        guard let id = activeThreadID, let i = threads.firstIndex(where: { $0.id == id }) else { return }
-        threads[i].unreadCount = 0
+        guard let activeThreadID else { return }
+        markRead(socket: activeThreadID)
+    }
+
+    public func markRead(socket: UInt16) {
+        guard let index = threads.firstIndex(where: { $0.id == socket }) else { return }
+        threads[index].unreadCount = 0
         notifyUnreadChanged()
     }
 
