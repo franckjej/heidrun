@@ -695,6 +695,8 @@ func makeViewModel(
     downloadFolder: @escaping @Sendable () -> URL = FilesViewModel.defaultDownloadFolder,
     onTransferFinished: (@MainActor @Sendable (FilesViewModel.TransferState) -> Void)? = nil,
     metadataSeed: @escaping @Sendable () -> PartialDownloadMetadata.SeedFields? = { nil },
+    retriesFailedDownloads: @escaping @Sendable () -> Bool = { false },
+    retrySleep: @escaping @Sendable (Duration) async throws -> Void = { _ in },
     present: @escaping @MainActor (Error) -> Void = { _ in }
 ) -> FilesViewModel {
     FilesViewModel(
@@ -715,6 +717,8 @@ func makeViewModel(
         downloadFolderURL: downloadFolder,
         onTransferFinished: onTransferFinished,
         metadataSeed: metadataSeed,
+        retriesFailedDownloads: retriesFailedDownloads,
+        retrySleep: retrySleep,
         present: present
     )
 }

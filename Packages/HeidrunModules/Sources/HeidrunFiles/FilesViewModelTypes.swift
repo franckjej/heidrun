@@ -42,6 +42,10 @@ extension FilesViewModel {
         public var status: TransferStatus
         /// Last 8 samples — slope smooths short jitter without lagging.
         public var samples: [TransferSample]
+        /// Automatic retries used so far.
+        public var retryAttempt: Int = 0
+        /// Dropped, and waiting to resume by itself. `status` stays `.running`.
+        public var isWaitingToRetry: Bool = false
 
         public init(
             handle: TransferHandle,

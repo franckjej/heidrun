@@ -55,10 +55,12 @@ extension FilesViewModel {
         await downloadInternal(entry, at: state.sourcePath, mode: .resume)
     }
 
-    private func downloadInternal(
+    /// `previousID`: the dropped transfer this one continues.
+    func downloadInternal(
         _ entry: RemoteFile,
         at path: RemotePath,
-        mode: DownloadMode
+        mode: DownloadMode,
+        retrying previousID: UInt32? = nil
     ) async {
         let folder = downloadFolderURL()
         let started = folder.startAccessingSecurityScopedResource()
@@ -75,6 +77,9 @@ extension FilesViewModel {
             // Drop any previous-run partial so fresh bytes don't append
             // onto stale ones.
             try? FileManager.default.removeItem(at: urls.partial)
+        case .resume where previousID != nil:
+            // Never the finished file's size: after Replace that's the old file.
+            existingSize = onDiskSize
         case .resume:
             existingSize = onDiskSize > 0 ? onDiskSize : legacySize
             if existingSize > 0, existingSize >= UInt64(entry.size) {
@@ -87,11 +92,19 @@ extension FilesViewModel {
         do {
             handle = try await beginDownload(path, entry.name, resumeOffset)
         } catch {
-            present(error)
+            if let previousID {
+                await retryOrFail(error, transferID: previousID, urls: urls)
+            } else {
+                present(error)
+            }
+            return
+        }
+        if previousID != nil, Task.isCancelled {
+            try? await cancelTransferAt(handle)
             return
         }
 
-        let state = TransferState(
+        var state = TransferState(
             handle: handle,
             displayName: entry.name,
             destination: urls.final,
@@ -101,6 +114,10 @@ extension FilesViewModel {
             bytesWritten: existingSize,
             status: .running
         )
+        if let previousID {
+            state.retryAttempt = transfers.removeValue(forKey: previousID)?.retryAttempt ?? 0
+            drainTasks.removeValue(forKey: previousID)
+        }
         transfers[handle.transferID] = state
 
         // Attach the resume xattr BEFORE the first byte hits disk.
@@ -132,7 +149,7 @@ extension FilesViewModel {
         }
     }
 
-    private static func partialSize(at url: URL) -> UInt64 {
+    static func partialSize(at url: URL) -> UInt64 {
         let fileManager = FileManager.default
         guard fileManager.fileExists(atPath: url.path) else { return 0 }
         guard let attrs = try? fileManager.attributesOfItem(atPath: url.path),
@@ -192,14 +209,20 @@ extension FilesViewModel {
         do {
             for try await chunk in downloadBytes(handle) {
                 if Task.isCancelled { return }
-                try writer.write(contentsOf: chunk)
+                do { try writer.write(contentsOf: chunk) } catch { throw LocalFileError(underlying: error) }
                 updateTransfer(id: handle.transferID) { state in
                     state.bytesWritten &+= UInt64(chunk.count)
                     state.recordSample(bytes: state.bytesWritten)
                 }
             }
+            // A cancelled stream just ends; don't report it as finished.
+            guard !Task.isCancelled else { return }
             try? writer.close()
-            try Self.completePartialDownload(urls: urls, expectedTotalBytes: expectedTotalBytes)
+            do {
+                try Self.completePartialDownload(urls: urls, expectedTotalBytes: expectedTotalBytes)
+            } catch {
+                throw LocalFileError(underlying: error)
+            }
             // Write the buffered rsrc to the renamed final file's named
             // fork. Empty rsrc / non-framed sessions are a no-op.
             let resourceFork = await consumeResourceFork(handle.transferID)
@@ -214,9 +237,8 @@ extension FilesViewModel {
                 onTransferFinished?(finalState)
             }
         } catch {
-            updateTransfer(id: handle.transferID) { state in
-                state.status = .failed(String(describing: error))
-            }
+            try? writer.close()
+            await retryOrFail(error, transferID: handle.transferID, urls: urls)
         }
     }
 
